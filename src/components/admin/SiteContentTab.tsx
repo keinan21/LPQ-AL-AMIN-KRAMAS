@@ -17,7 +17,6 @@ import {
   Copy,
   ExternalLink,
   FileImage,
-  FileSpreadsheet,
   MessageCircle,
   Plus,
   RotateCcw,
@@ -50,7 +49,6 @@ import {
   DEFAULT_UNIT_META,
   extractGoogleFormId,
   isFormsAuthError,
-  SPREADSHEET_ROLE_APPS_SCRIPT,
   validateGoogleFormPublicUrl,
 } from '../../lib/googleForms';
 import { AuditLogsTab } from './AuditLogsTab';
@@ -174,7 +172,6 @@ export function SiteContentTab({
   const [creatingStatusText, setCreatingStatusText] = useState('');
   const [pendingFormToken, setPendingFormToken] = useState<string | null>(null);
   const [copiedUnitId, setCopiedUnitId] = useState<string | null>(null);
-  const [copiedScript, setCopiedScript] = useState(false);
 
   // Admin invite state
   const [newAdminEmail, setNewAdminEmail] = useState('');
@@ -511,16 +508,6 @@ export function SiteContentTab({
       await navigator.clipboard.writeText(urlToCopy);
       setCopiedUnitId(unitId);
       setTimeout(() => setCopiedUnitId(null), 2000);
-    } catch {
-      // Clipboard unavailable
-    }
-  };
-
-  const handleCopyRoleScript = async () => {
-    try {
-      await navigator.clipboard.writeText(SPREADSHEET_ROLE_APPS_SCRIPT);
-      setCopiedScript(true);
-      setTimeout(() => setCopiedScript(false), 2400);
     } catch {
       // Clipboard unavailable
     }
@@ -918,8 +905,8 @@ export function SiteContentTab({
                   })}
                 </div>
 
-                {/* Guides: Upload File Image Guide + Google Sheets Role Dropdown Script */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+                {/* Guide: Upload File Image Guide */}
+                <div className="pt-2">
                   {/* Panduan Aktifkan Upload File di Editor Google Form */}
                   <div className="rounded-2xl bg-[#F7F1E3]/70 border border-[#C59B43]/30 p-5 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9A7428]">
@@ -951,60 +938,6 @@ export function SiteContentTab({
                         langsung unggah foto dari galeri HP.
                       </li>
                     </ol>
-                  </div>
-
-                  {/* Panduan & Skrip Dropdown Role di Google Sheets */}
-                  <div className="rounded-2xl bg-[#EFF4F0]/80 border border-[#14532D]/15 p-5 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14532D]">
-                        <FileSpreadsheet className="w-4 h-4" />
-                        <span>Dropdown Role di Google Sheets</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={handleCopyRoleScript}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#14532D] text-white text-xs font-semibold rounded-full hover:bg-[#0F3D2E] cursor-pointer"
-                      >
-                        {copiedScript ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-[#E3C178]" />
-                            Skrip Tersalin
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            Salin Skrip Sheets
-                          </>
-                        )}
-                      </button>
-                    </div>
-                    <p className="text-xs text-[#5A665E] leading-relaxed">
-                      Kolom <strong>Role / Jenis Pengisian</strong> otomatis
-                      terisi dari Form. Agar admin mudah mengganti status (
-                      <em>
-                        Daftar Santri Baru, Pendataan Santri Lama, Santri Aktif,
-                        Alumni / Lulus, Tidak Aktif
-                      </em>
-                      ) langsung pakai dropdown di Spreadsheet:
-                    </p>
-                    <ol className="space-y-1 text-xs text-[#1F2924] list-decimal pl-4">
-                      <li>
-                        Di Editor Form → tab <strong>Jawaban</strong> → klik{' '}
-                        <strong>Link ke Spreadsheet</strong>.
-                      </li>
-                      <li>
-                        Di Spreadsheet, klik menu{' '}
-                        <strong>Ekstensi → Apps Script</strong>.
-                      </li>
-                      <li>
-                        Hapus isi lama, tempel skrip di bawah, klik{' '}
-                        <strong>Simpan</strong>, lalu klik{' '}
-                        <strong>Jalankan</strong>.
-                      </li>
-                    </ol>
-                    <pre className="p-3 rounded-xl bg-white border border-[#E2DFD7] text-[10px] font-mono text-[#1F2924] overflow-x-auto max-h-28">
-                      {SPREADSHEET_ROLE_APPS_SCRIPT}
-                    </pre>
                   </div>
                 </div>
               </section>

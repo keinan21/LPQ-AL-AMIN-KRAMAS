@@ -43,36 +43,6 @@ export const DEFAULT_UNIT_META: Record<
   },
 };
 
-export const SPREADSHEET_ROLE_APPS_SCRIPT = `function pasangDropdownRoleSantri() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheets()[0];
-  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  var roleCol = headers.findIndex(function(h) {
-    return String(h).toLowerCase().indexOf('role') !== -1 ||
-           String(h).toLowerCase().indexOf('jenis pengisian') !== -1;
-  }) + 1;
-
-  if (roleCol <= 0) {
-    SpreadsheetApp.getUi().alert('Kolom "Role / Jenis Pengisian" belum ditemukan di baris pertama.');
-    return;
-  }
-
-  var maxRows = Math.max(sheet.getMaxRows() - 1, 500);
-  var range = sheet.getRange(2, roleCol, maxRows, 1);
-  var rule = SpreadsheetApp.newDataValidation()
-    .requireValueInList([
-      'Daftar Santri Baru',
-      'Pendataan Santri Lama',
-      'Santri Aktif',
-      'Alumni / Lulus',
-      'Tidak Aktif'
-    ], true)
-    .setAllowInvalid(true)
-    .build();
-  range.setDataValidation(rule);
-  SpreadsheetApp.getUi().alert('Dropdown Role Santri berhasil dipasang di kolom ' + headers[roleCol - 1] + '!');
-}`;
-
 export class FormsApiError extends Error {
   status: number;
   constructor(message: string, status: number) {
