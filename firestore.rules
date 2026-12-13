@@ -1,0 +1,440 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Health check document used by startup connection validator
+    match /test/connection {
+      allow get: if true;
+      allow write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAdminKey(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_.@\\-]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'kerikilhd01@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.token.email))
+        )
+      );
+    }
+
+    function isValidAppsScriptUrl(url) {
+      return url is string && url.size() <= 350 &&
+        url.matches('^$|^https://script\\.google\\.com(/a)?/macros/([a-zA-Z0-9.\\-]+/)?s/[a-zA-Z0-9_\\-]+/exec$');
+    }
+
+    function isValidGoogleFormUrl(url) {
+      return url is string && url.size() <= 350 &&
+        url.matches('^$|^https://(docs\\.google\\.com/forms/|forms\\.gle/).+$');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+        'nama_tpq', 'nama_yayasan', 'alamat', 'kelurahan_kecamatan',
+        'penanggung_jawab', 'tahun_berdiri', 'sejarah_singkat', 'visi',
+        'misi', 'nilai_lembaga', 'sambutan_judul', 'sambutan_subjudul',
+        'sambutan_deskripsi', 'tujuan_lembaga', 'no_whatsapp', 'jam_pelayanan',
+        'periode_pendaftaran', 'ketentuan_pendaftaran', 'pendaftaran_dibuka',
+        'maps_query', 'programs', 'schedules', 'updated_at', 'updated_by'
+      ]) &&
+      data.keys().hasOnly([
+        'nama_tpq', 'nama_yayasan', 'alamat', 'kelurahan_kecamatan',
+        'penanggung_jawab', 'tahun_berdiri', 'sejarah_singkat', 'visi',
+        'misi', 'nilai_lembaga', 'sambutan_judul', 'sambutan_subjudul',
+        'sambutan_deskripsi', 'tujuan_lembaga', 'no_whatsapp',
+        'no_whatsapp_kedua', 'nama_kontak_utama', 'nama_kontak_kedua',
+        'akte_notaris', 'sk_kemenkumham', 'jam_pelayanan',
+        'periode_pendaftaran', 'ketentuan_pendaftaran', 'pendaftaran_dibuka',
+        'gform_url', 'gform_id', 'gform_edit_url',
+        'units', 'keunggulan', 'fasilitas',
+        'kegiatan_harian', 'kegiatan_mingguan_bulanan', 'kegiatan_tahunan',
+        'dewan_pengurus', 'paguyuban_wali',
+        'maps_query', 'programs', 'schedules', 'updated_at', 'updated_by'
+      ]) &&
+      data.nama_tpq is string && data.nama_tpq.size() >= 2 && data.nama_tpq.size() <= 100 &&
+      data.nama_yayasan is string && data.nama_yayasan.size() >= 2 && data.nama_yayasan.size() <= 160 &&
+      data.alamat is string && data.alamat.size() >= 4 && data.alamat.size() <= 300 &&
+      data.kelurahan_kecamatan is string && data.kelurahan_kecamatan.size() <= 160 &&
+      data.penanggung_jawab is string && data.penanggung_jawab.size() <= 120 &&
+      data.tahun_berdiri is string && data.tahun_berdiri.size() <= 60 &&
+      data.sejarah_singkat is string && data.sejarah_singkat.size() <= 4000 &&
+      data.visi is string && data.visi.size() <= 1200 &&
+      data.misi is list && data.misi.size() <= 12 && (data.misi.size() == 0 || data.misi[0] is string) &&
+      data.nilai_lembaga is list && data.nilai_lembaga.size() <= 12 && (data.nilai_lembaga.size() == 0 || data.nilai_lembaga[0] is string) &&
+      data.sambutan_judul is string && data.sambutan_judul.size() <= 160 &&
+      data.sambutan_subjudul is string && data.sambutan_subjudul.size() <= 320 &&
+      data.sambutan_deskripsi is string && data.sambutan_deskripsi.size() <= 1500 &&
+      data.tujuan_lembaga is string && data.tujuan_lembaga.size() <= 800 &&
+      data.no_whatsapp is string && data.no_whatsapp.size() <= 25 &&
+      (!('no_whatsapp_kedua' in data) || (data.no_whatsapp_kedua is string && data.no_whatsapp_kedua.size() <= 25)) &&
+      (!('nama_kontak_utama' in data) || (data.nama_kontak_utama is string && data.nama_kontak_utama.size() <= 120)) &&
+      (!('nama_kontak_kedua' in data) || (data.nama_kontak_kedua is string && data.nama_kontak_kedua.size() <= 120)) &&
+      (!('akte_notaris' in data) || (data.akte_notaris is string && data.akte_notaris.size() <= 160)) &&
+      (!('sk_kemenkumham' in data) || (data.sk_kemenkumham is string && data.sk_kemenkumham.size() <= 160)) &&
+      data.jam_pelayanan is string && data.jam_pelayanan.size() <= 160 &&
+      data.periode_pendaftaran is string && data.periode_pendaftaran.size() <= 160 &&
+      data.ketentuan_pendaftaran is string && data.ketentuan_pendaftaran.size() <= 1500 &&
+      data.pendaftaran_dibuka is bool &&
+      (!('gform_url' in data) || isValidGoogleFormUrl(data.gform_url)) &&
+      (!('gform_id' in data) || (data.gform_id is string && data.gform_id.size() <= 128)) &&
+      (!('gform_edit_url' in data) || isValidGoogleFormUrl(data.gform_edit_url)) &&
+      (!('units' in data) || (data.units is list && data.units.size() <= 6 && (data.units.size() == 0 || data.units[0] is map))) &&
+      (!('keunggulan' in data) || (data.keunggulan is list && data.keunggulan.size() <= 12 && (data.keunggulan.size() == 0 || data.keunggulan[0] is string))) &&
+      (!('fasilitas' in data) || (data.fasilitas is list && data.fasilitas.size() <= 12 && (data.fasilitas.size() == 0 || data.fasilitas[0] is string))) &&
+      (!('kegiatan_harian' in data) || (data.kegiatan_harian is list && data.kegiatan_harian.size() <= 15 && (data.kegiatan_harian.size() == 0 || data.kegiatan_harian[0] is string))) &&
+      (!('kegiatan_mingguan_bulanan' in data) || (data.kegiatan_mingguan_bulanan is list && data.kegiatan_mingguan_bulanan.size() <= 15 && (data.kegiatan_mingguan_bulanan.size() == 0 || data.kegiatan_mingguan_bulanan[0] is string))) &&
+      (!('kegiatan_tahunan' in data) || (data.kegiatan_tahunan is list && data.kegiatan_tahunan.size() <= 15 && (data.kegiatan_tahunan.size() == 0 || data.kegiatan_tahunan[0] is string))) &&
+      (!('dewan_pengurus' in data) || (data.dewan_pengurus is list && data.dewan_pengurus.size() <= 20 && (data.dewan_pengurus.size() == 0 || data.dewan_pengurus[0] is map))) &&
+      (!('paguyuban_wali' in data) || (data.paguyuban_wali is list && data.paguyuban_wali.size() <= 20 && (data.paguyuban_wali.size() == 0 || data.paguyuban_wali[0] is map))) &&
+      data.maps_query is string && data.maps_query.size() <= 250 &&
+      data.programs is list && data.programs.size() <= 15 && (data.programs.size() == 0 || data.programs[0] is map) &&
+      data.schedules is list && data.schedules.size() <= 30 && (data.schedules.size() == 0 || data.schedules[0] is map) &&
+      data.updated_at is timestamp &&
+      data.updated_by is string && data.updated_by.size() <= 128;
+    }
+
+    function isValidNewsItem(data) {
+      return data.keys().hasAll([
+        'judul', 'ringkasan', 'isi', 'kategori', 'tanggal_publikasi',
+        'dipublikasikan', 'penulis', 'created_at', 'updated_at'
+      ]) &&
+      data.keys().hasOnly([
+        'judul', 'ringkasan', 'isi', 'kategori', 'tanggal_publikasi',
+        'dipublikasikan', 'penulis', 'created_at', 'updated_at'
+      ]) &&
+      data.judul is string && data.judul.size() >= 3 && data.judul.size() <= 160 &&
+      data.ringkasan is string && data.ringkasan.size() >= 5 && data.ringkasan.size() <= 320 &&
+      data.isi is string && data.isi.size() >= 10 && data.isi.size() <= 4000 &&
+      data.kategori in ['Pengumuman', 'Kegiatan', 'Pendaftaran', 'Prestasi'] &&
+      data.tanggal_publikasi is string && data.tanggal_publikasi.size() >= 8 && data.tanggal_publikasi.size() <= 20 &&
+      data.dipublikasikan is bool &&
+      data.penulis is string && data.penulis.size() >= 2 && data.penulis.size() <= 120 &&
+      data.created_at is timestamp &&
+      data.updated_at is timestamp;
+    }
+
+    function isValidAdminSheetSettings(data) {
+      return data.keys().hasAll([
+        'spreadsheet_id', 'spreadsheet_title', 'spreadsheet_url',
+        'registrations_sheet', 'students_sheet', 'last_synced_at',
+        'updated_at', 'updated_by'
+      ]) &&
+      data.keys().hasOnly([
+        'spreadsheet_id', 'spreadsheet_title', 'spreadsheet_url',
+        'registrations_sheet', 'students_sheet', 'last_synced_at',
+        'auto_sync_enabled', 'two_way_sync_enabled', 'form_responses_sheet',
+        'sync_hashes_json', 'webhook_url', 'webhook_token',
+        'last_auto_synced_at', 'last_auto_sync_error',
+        'updated_at', 'updated_by'
+      ]) &&
+      data.spreadsheet_id is string && data.spreadsheet_id.size() <= 128 &&
+      data.spreadsheet_title is string && data.spreadsheet_title.size() <= 160 &&
+      data.spreadsheet_url is string && data.spreadsheet_url.size() <= 300 &&
+      data.registrations_sheet is string && data.registrations_sheet.size() <= 80 &&
+      data.students_sheet is string && data.students_sheet.size() <= 80 &&
+      data.last_synced_at is string && data.last_synced_at.size() <= 40 &&
+      (!('auto_sync_enabled' in data) || data.auto_sync_enabled is bool) &&
+      (!('two_way_sync_enabled' in data) || data.two_way_sync_enabled is bool) &&
+      (!('form_responses_sheet' in data) || (data.form_responses_sheet is string && data.form_responses_sheet.size() <= 80)) &&
+      (!('sync_hashes_json' in data) || (data.sync_hashes_json is string && data.sync_hashes_json.size() <= 100000)) &&
+      (!('webhook_url' in data) || isValidAppsScriptUrl(data.webhook_url)) &&
+      (!('webhook_token' in data) || (data.webhook_token is string && data.webhook_token.size() <= 128)) &&
+      (!('last_auto_synced_at' in data) || (data.last_auto_synced_at is string && data.last_auto_synced_at.size() <= 40)) &&
+      (!('last_auto_sync_error' in data) || (data.last_auto_sync_error is string && data.last_auto_sync_error.size() <= 240)) &&
+      data.updated_at is timestamp &&
+      data.updated_by is string && data.updated_by.size() <= 128;
+    }
+
+    function isValidPublicSheetWebhookConfig(data) {
+      return data.keys().hasAll([
+        'auto_sync_enabled', 'webhook_url', 'registrations_sheet',
+        'students_sheet', 'updated_at', 'updated_by'
+      ]) &&
+      data.keys().hasOnly([
+        'auto_sync_enabled', 'webhook_url', 'registrations_sheet',
+        'students_sheet', 'updated_at', 'updated_by'
+      ]) &&
+      data.auto_sync_enabled is bool &&
+      isValidAppsScriptUrl(data.webhook_url) &&
+      data.registrations_sheet is string && data.registrations_sheet.size() >= 1 && data.registrations_sheet.size() <= 80 &&
+      data.students_sheet is string && data.students_sheet.size() >= 1 && data.students_sheet.size() <= 80 &&
+      data.updated_at is timestamp &&
+      data.updated_by is string && data.updated_by.size() <= 128;
+    }
+
+    function isValidRegistration(data) {
+      return data.keys().hasAll([
+        'timestamp', 'nama_santri', 'nama_panggilan', 'tanggal_lahir',
+        'jenis_kelamin', 'alamat', 'nama_wali', 'hubungan_wali',
+        'no_wa_wali', 'email_wali', 'kemampuan_awal', 'program_diminati',
+        'preferensi_jadwal', 'persetujuan_data', 'persetujuan_foto',
+        'status', 'catatan_admin', 'id_santri_terkait', 'updated_at'
+      ]) &&
+      data.keys().hasOnly([
+        'timestamp', 'nama_santri', 'nama_panggilan', 'tanggal_lahir',
+        'jenis_kelamin', 'alamat', 'nama_wali', 'hubungan_wali',
+        'no_wa_wali', 'email_wali', 'kemampuan_awal', 'program_diminati',
+        'preferensi_jadwal', 'persetujuan_data', 'persetujuan_foto',
+        'status', 'catatan_admin', 'id_santri_terkait', 'updated_at'
+      ]) &&
+      data.timestamp is timestamp &&
+      data.nama_santri is string && data.nama_santri.size() >= 2 && data.nama_santri.size() <= 120 &&
+      data.nama_panggilan is string && data.nama_panggilan.size() <= 60 &&
+      data.tanggal_lahir is string && data.tanggal_lahir.size() <= 20 &&
+      data.jenis_kelamin in ['', 'Laki-laki', 'Perempuan'] &&
+      data.alamat is string && data.alamat.size() >= 4 && data.alamat.size() <= 300 &&
+      data.nama_wali is string && data.nama_wali.size() >= 2 && data.nama_wali.size() <= 120 &&
+      data.hubungan_wali in ['Ayah', 'Ibu', 'Wali', 'Lainnya'] &&
+      data.no_wa_wali is string && data.no_wa_wali.size() >= 8 && data.no_wa_wali.size() <= 25 &&
+      data.no_wa_wali.matches('^[0-9+\\-\\s]{8,25}$') &&
+      data.email_wali is string && data.email_wali.size() <= 120 &&
+      data.kemampuan_awal in ['Belum pernah', 'Iqra', "Al-Qur'an", 'Lainnya'] &&
+      data.program_diminati is string && data.program_diminati.size() >= 2 && data.program_diminati.size() <= 80 &&
+      data.preferensi_jadwal is string && data.preferensi_jadwal.size() <= 150 &&
+      data.persetujuan_data is bool &&
+      data.persetujuan_foto is bool &&
+      data.status in ['Baru', 'Perlu Konfirmasi', 'Diverifikasi', 'Diterima', 'Aktif', 'Tidak Dilanjutkan'] &&
+      data.catatan_admin is string && data.catatan_admin.size() <= 500 &&
+      data.id_santri_terkait is string && data.id_santri_terkait.size() <= 40 &&
+      data.updated_at is timestamp;
+    }
+
+    function isValidStudent(data) {
+      return data.keys().hasAll([
+        'id_santri', 'tanggal_daftar', 'nama_santri', 'nama_panggilan',
+        'tanggal_lahir', 'jenis_kelamin', 'alamat', 'nama_wali',
+        'hubungan_wali', 'no_wa_wali', 'email_wali', 'kemampuan_awal',
+        'kelas_saat_ini', 'program', 'status_santri', 'tanggal_mulai',
+        'persetujuan_data', 'waktu_persetujuan', 'persetujuan_foto',
+        'catatan_admin', 'registration_ref', 'created_at', 'updated_at'
+      ]) &&
+      data.keys().hasOnly([
+        'id_santri', 'tanggal_daftar', 'nama_santri', 'nama_panggilan',
+        'tanggal_lahir', 'jenis_kelamin', 'alamat', 'nama_wali',
+        'hubungan_wali', 'no_wa_wali', 'email_wali', 'kemampuan_awal',
+        'kelas_saat_ini', 'program', 'status_santri', 'tanggal_mulai',
+        'persetujuan_data', 'waktu_persetujuan', 'persetujuan_foto',
+        'catatan_admin', 'registration_ref', 'created_at', 'updated_at'
+      ]) &&
+      data.id_santri is string && data.id_santri.size() >= 8 && data.id_santri.size() <= 30 &&
+      data.id_santri.matches('^TPQ-[0-9]{4}-[0-9]{3,5}$') &&
+      data.tanggal_daftar is string && data.tanggal_daftar.size() >= 8 && data.tanggal_daftar.size() <= 30 &&
+      data.nama_santri is string && data.nama_santri.size() >= 2 && data.nama_santri.size() <= 120 &&
+      data.nama_panggilan is string && data.nama_panggilan.size() <= 60 &&
+      data.tanggal_lahir is string && data.tanggal_lahir.size() <= 20 &&
+      data.jenis_kelamin in ['', 'L', 'P'] &&
+      data.alamat is string && data.alamat.size() >= 4 && data.alamat.size() <= 300 &&
+      data.nama_wali is string && data.nama_wali.size() >= 2 && data.nama_wali.size() <= 120 &&
+      data.hubungan_wali in ['Ayah', 'Ibu', 'Wali', 'Lainnya'] &&
+      data.no_wa_wali is string && data.no_wa_wali.size() >= 8 && data.no_wa_wali.size() <= 25 &&
+      data.no_wa_wali.matches('^[0-9+\\-\\s]{8,25}$') &&
+      data.email_wali is string && data.email_wali.size() <= 120 &&
+      data.kemampuan_awal is string && data.kemampuan_awal.size() <= 80 &&
+      data.kelas_saat_ini is string && data.kelas_saat_ini.size() >= 1 && data.kelas_saat_ini.size() <= 80 &&
+      data.program is string && data.program.size() >= 1 && data.program.size() <= 80 &&
+      data.status_santri in ['Aktif', 'Tidak Aktif'] &&
+      data.tanggal_mulai is string && data.tanggal_mulai.size() <= 20 &&
+      data.persetujuan_data is bool &&
+      data.waktu_persetujuan is string && data.waktu_persetujuan.size() <= 40 &&
+      data.persetujuan_foto is bool &&
+      data.catatan_admin is string && data.catatan_admin.size() <= 500 &&
+      data.registration_ref is string && data.registration_ref.size() <= 128 &&
+      data.created_at is timestamp &&
+      data.updated_at is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll([
+        'tanggal', 'target_id', 'jenis_perubahan', 'ringkasan', 'nama_petugas', 'uid_petugas'
+      ]) &&
+      data.keys().hasOnly([
+        'tanggal', 'target_id', 'jenis_perubahan', 'ringkasan', 'nama_petugas', 'uid_petugas'
+      ]) &&
+      data.tanggal is timestamp &&
+      data.target_id is string && data.target_id.size() >= 1 && data.target_id.size() <= 128 &&
+      data.jenis_perubahan is string && data.jenis_perubahan.size() >= 2 && data.jenis_perubahan.size() <= 100 &&
+      data.ringkasan is string && data.ringkasan.size() >= 2 && data.ringkasan.size() <= 500 &&
+      data.nama_petugas is string && data.nama_petugas.size() >= 2 && data.nama_petugas.size() <= 120 &&
+      data.uid_petugas is string && data.uid_petugas == request.auth.uid;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'nama', 'peran', 'created_at']) &&
+      data.keys().hasOnly(['email', 'nama', 'peran', 'created_at']) &&
+      data.email is string && data.email.size() >= 5 && data.email.size() <= 120 &&
+      data.nama is string && data.nama.size() >= 2 && data.nama.size() <= 120 &&
+      data.peran in ['Penanggung Jawab', 'Admin Administrasi', 'Pengelola Website'] &&
+      data.created_at is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Public Website Config (Non-PII)
+    match /site_config/{configId} {
+      allow get: if isValidId(configId) && (configId == 'public' || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(configId) && configId == 'public' && isAdmin() &&
+        isValidSiteConfig(incoming()) &&
+        incoming().updated_at == request.time;
+      allow delete: if false;
+    }
+
+    // 2. Public News & Announcements (Published readable by all, Drafts & writes Admin-only)
+    match /news/{newsId} {
+      allow get: if isValidId(newsId) && (existing().dipublikasikan == true || isAdmin());
+      allow list: if resource.data.dipublikasikan == true || isAdmin();
+      allow create: if isValidId(newsId) && isAdmin() &&
+        isValidNewsItem(incoming()) &&
+        incoming().created_at == request.time &&
+        incoming().updated_at == request.time;
+      allow update: if isValidId(newsId) && isAdmin() &&
+        isValidNewsItem(incoming()) &&
+        incoming().created_at == existing().created_at &&
+        incoming().updated_at == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'judul', 'ringkasan', 'isi', 'kategori', 'tanggal_publikasi',
+          'dipublikasikan', 'penulis', 'updated_at'
+        ]);
+      allow delete: if isValidId(newsId) && isAdmin();
+    }
+
+    // 3. Admin-Only Google Sheets Integration Settings (Holds private webhook_token)
+    match /admin_settings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if false;
+      allow create, update: if isValidId(settingId) && settingId == 'sheets' && isAdmin() &&
+        isValidAdminSheetSettings(incoming()) &&
+        incoming().updated_at == request.time;
+      allow delete: if false;
+    }
+
+    // 3b. Non-Secret Public Webhook Endpoint Config (No admin tokens, Admin-only write)
+    match /public_settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'sheets_webhook' || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(settingId) && settingId == 'sheets_webhook' && isAdmin() &&
+        isValidPublicSheetWebhookConfig(incoming()) &&
+        incoming().updated_at == request.time;
+      allow delete: if false;
+    }
+
+    function isRegistrationOpen() {
+      return !exists(/databases/$(database)/documents/site_config/public) ||
+        get(/databases/$(database)/documents/site_config/public).data.pendaftaran_dibuka == true;
+    }
+
+    // 4. Incoming PPDB Registrations (Strict PII: Public create-only while open, Admin-only read/update/delete)
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(registrationId) &&
+        isValidRegistration(incoming()) &&
+        incoming().persetujuan_data == true &&
+        incoming().status == 'Baru' &&
+        incoming().catatan_admin == '' &&
+        incoming().id_santri_terkait == '' &&
+        incoming().timestamp == request.time &&
+        incoming().updated_at == request.time &&
+        (isAdmin() || isRegistrationOpen());
+      allow update: if isValidId(registrationId) && isAdmin() &&
+        isValidRegistration(incoming()) &&
+        incoming().timestamp == existing().timestamp &&
+        incoming().persetujuan_data == existing().persetujuan_data &&
+        incoming().updated_at == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'catatan_admin', 'id_santri_terkait', 'updated_at',
+          'nama_santri', 'nama_panggilan', 'tanggal_lahir', 'jenis_kelamin',
+          'alamat', 'nama_wali', 'hubungan_wali', 'no_wa_wali', 'email_wali',
+          'kemampuan_awal', 'program_diminati', 'preferensi_jadwal'
+        ]);
+      allow delete: if isValidId(registrationId) && isAdmin();
+    }
+
+    // 5. Master Student Registry (Daftar Induk Santri - Strictly Admin-Only)
+    match /students/{studentId} {
+      allow get: if isValidId(studentId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(studentId) && isAdmin() &&
+        isValidStudent(incoming()) &&
+        incoming().created_at == request.time &&
+        incoming().updated_at == request.time;
+      allow update: if isValidId(studentId) && isAdmin() &&
+        isValidStudent(incoming()) &&
+        incoming().id_santri == existing().id_santri &&
+        incoming().created_at == existing().created_at &&
+        incoming().registration_ref == existing().registration_ref &&
+        incoming().updated_at == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'nama_santri', 'nama_panggilan', 'tanggal_lahir', 'jenis_kelamin',
+          'alamat', 'nama_wali', 'hubungan_wali', 'no_wa_wali', 'email_wali',
+          'kemampuan_awal', 'kelas_saat_ini', 'program', 'status_santri',
+          'tanggal_mulai', 'persetujuan_data', 'waktu_persetujuan',
+          'persetujuan_foto', 'catatan_admin', 'updated_at'
+        ]);
+      allow delete: if isValidId(studentId) && isAdmin();
+    }
+
+    // 6. Audit Logs (Append-Only, Strictly Admin-Only)
+    match /audit_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() &&
+        isValidAuditLog(incoming()) &&
+        incoming().tanggal == request.time;
+      allow update, delete: if false;
+    }
+
+    // 7. Authorized Administrators Registry
+    match /admins/{adminId} {
+      allow get: if isValidAdminKey(adminId) && (
+        isAdmin() ||
+        (isVerifiedUser() && (adminId == request.auth.uid || adminId == request.auth.token.email))
+      );
+      allow list: if isAdmin();
+      allow create: if isValidAdminKey(adminId) && isAdmin() &&
+        isValidAdminUser(incoming()) &&
+        incoming().created_at == request.time;
+      allow update: if isValidAdminKey(adminId) && isAdmin() &&
+        isValidAdminUser(incoming()) &&
+        incoming().created_at == existing().created_at &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['nama', 'peran', 'email']);
+      allow delete: if isValidAdminKey(adminId) && isAdmin() &&
+        adminId != 'kerikilhd01@gmail.com' &&
+        adminId != request.auth.uid;
+    }
+  }
+}

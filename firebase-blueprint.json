@@ -1,0 +1,721 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public institutional profile, programs, schedules, and official contact details for TPQ Al Amin.",
+      "type": "object",
+      "properties": {
+        "nama_tpq": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "nama_yayasan": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "alamat": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "kelurahan_kecamatan": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "penanggung_jawab": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "tahun_berdiri": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "sejarah_singkat": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "visi": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "misi": {
+          "type": "array"
+        },
+        "nilai_lembaga": {
+          "type": "array"
+        },
+        "sambutan_judul": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sambutan_subjudul": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "sambutan_deskripsi": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "tujuan_lembaga": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "no_whatsapp": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "no_whatsapp_kedua": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "nama_kontak_utama": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "nama_kontak_kedua": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "akte_notaris": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sk_kemenkumham": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "jam_pelayanan": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "periode_pendaftaran": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "ketentuan_pendaftaran": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "pendaftaran_dibuka": {
+          "type": "boolean"
+        },
+        "gform_url": {
+          "type": "string",
+          "maxLength": 350,
+          "pattern": "^$|^https://(docs\\.google\\.com/forms/|forms\\.gle/).+"
+        },
+        "gform_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "gform_edit_url": {
+          "type": "string",
+          "maxLength": 350,
+          "pattern": "^$|^https://(docs\\.google\\.com/forms/|forms\\.gle/).+"
+        },
+        "units": {
+          "type": "array"
+        },
+        "keunggulan": {
+          "type": "array"
+        },
+        "fasilitas": {
+          "type": "array"
+        },
+        "kegiatan_harian": {
+          "type": "array"
+        },
+        "kegiatan_mingguan_bulanan": {
+          "type": "array"
+        },
+        "kegiatan_tahunan": {
+          "type": "array"
+        },
+        "dewan_pengurus": {
+          "type": "array"
+        },
+        "paguyuban_wali": {
+          "type": "array"
+        },
+        "maps_query": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "programs": {
+          "type": "array"
+        },
+        "schedules": {
+          "type": "array"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_by": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "nama_tpq",
+        "nama_yayasan",
+        "alamat",
+        "no_whatsapp",
+        "jam_pelayanan",
+        "pendaftaran_dibuka",
+        "programs",
+        "schedules"
+      ]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "Public news, announcements, and activity updates published by TPQ Al Amin administrators.",
+      "type": "object",
+      "properties": {
+        "judul": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "ringkasan": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 320
+        },
+        "isi": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "kategori": {
+          "type": "string",
+          "enum": ["Pengumuman", "Kegiatan", "Pendaftaran", "Prestasi"]
+        },
+        "tanggal_publikasi": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "dipublikasikan": {
+          "type": "boolean"
+        },
+        "penulis": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "judul",
+        "ringkasan",
+        "isi",
+        "kategori",
+        "tanggal_publikasi",
+        "dipublikasikan",
+        "penulis",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "AdminSheetSettings": {
+      "title": "AdminSheetSettings",
+      "description": "Internal Google Sheets spreadsheet linkage and sync configuration for administrators.",
+      "type": "object",
+      "properties": {
+        "spreadsheet_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "spreadsheet_title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "spreadsheet_url": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "registrations_sheet": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "students_sheet": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "last_synced_at": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "auto_sync_enabled": {
+          "type": "boolean"
+        },
+        "two_way_sync_enabled": {
+          "type": "boolean"
+        },
+        "form_responses_sheet": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sync_hashes_json": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "webhook_url": {
+          "type": "string",
+          "maxLength": 350,
+          "pattern": "^$|^https://script\\.google\\.com(/a)?/macros/([a-zA-Z0-9.\\-]+/)?s/[a-zA-Z0-9_\\-]+/exec$"
+        },
+        "webhook_token": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "last_auto_synced_at": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "last_auto_sync_error": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_by": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "spreadsheet_id",
+        "spreadsheet_title",
+        "spreadsheet_url",
+        "registrations_sheet",
+        "students_sheet",
+        "last_synced_at",
+        "updated_at",
+        "updated_by"
+      ]
+    },
+    "PublicSheetWebhookConfig": {
+      "title": "PublicSheetWebhookConfig",
+      "description": "Non-secret public webhook configuration enabling 24-hour one-way registration append to Google Sheets without exposing admin sync secrets.",
+      "type": "object",
+      "properties": {
+        "auto_sync_enabled": {
+          "type": "boolean"
+        },
+        "webhook_url": {
+          "type": "string",
+          "maxLength": 350,
+          "pattern": "^$|^https://script\\.google\\.com(/a)?/macros/([a-zA-Z0-9.\\-]+/)?s/[a-zA-Z0-9_\\-]+/exec$"
+        },
+        "registrations_sheet": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "students_sheet": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_by": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "auto_sync_enabled",
+        "webhook_url",
+        "registrations_sheet",
+        "students_sheet",
+        "updated_at",
+        "updated_by"
+      ]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Digital student registration submission containing guardian and prospective student details with mandatory privacy consent.",
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nama_santri": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "nama_panggilan": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "tanggal_lahir": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "jenis_kelamin": {
+          "type": "string",
+          "enum": ["", "Laki-laki", "Perempuan"]
+        },
+        "alamat": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300
+        },
+        "nama_wali": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "hubungan_wali": {
+          "type": "string",
+          "enum": ["Ayah", "Ibu", "Wali", "Lainnya"]
+        },
+        "no_wa_wali": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]{8,25}$"
+        },
+        "email_wali": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kemampuan_awal": {
+          "type": "string",
+          "enum": ["Belum pernah", "Iqra", "Al-Qur'an", "Lainnya"]
+        },
+        "program_diminati": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "preferensi_jadwal": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "persetujuan_data": {
+          "type": "boolean"
+        },
+        "persetujuan_foto": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Baru",
+            "Perlu Konfirmasi",
+            "Diverifikasi",
+            "Diterima",
+            "Aktif",
+            "Tidak Dilanjutkan"
+          ]
+        },
+        "catatan_admin": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "id_santri_terkait": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "timestamp",
+        "nama_santri",
+        "nama_panggilan",
+        "tanggal_lahir",
+        "jenis_kelamin",
+        "alamat",
+        "nama_wali",
+        "hubungan_wali",
+        "no_wa_wali",
+        "email_wali",
+        "kemampuan_awal",
+        "program_diminati",
+        "preferensi_jadwal",
+        "persetujuan_data",
+        "persetujuan_foto",
+        "status",
+        "catatan_admin",
+        "id_santri_terkait",
+        "updated_at"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Verified master student registry (Daftar Induk Santri) accessible exclusively by authorized administrators.",
+      "type": "object",
+      "properties": {
+        "id_santri": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30,
+          "pattern": "^TPQ-[0-9]{4}-[0-9]{3,5}$"
+        },
+        "tanggal_daftar": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "nama_santri": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "nama_panggilan": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "tanggal_lahir": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "jenis_kelamin": {
+          "type": "string",
+          "enum": ["", "L", "P"]
+        },
+        "alamat": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300
+        },
+        "nama_wali": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "hubungan_wali": {
+          "type": "string",
+          "enum": ["Ayah", "Ibu", "Wali", "Lainnya"]
+        },
+        "no_wa_wali": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]{8,25}$"
+        },
+        "email_wali": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kemampuan_awal": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "kelas_saat_ini": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "program": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status_santri": {
+          "type": "string",
+          "enum": ["Aktif", "Tidak Aktif"]
+        },
+        "tanggal_mulai": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "persetujuan_data": {
+          "type": "boolean"
+        },
+        "waktu_persetujuan": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "persetujuan_foto": {
+          "type": "boolean"
+        },
+        "catatan_admin": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "registration_ref": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id_santri",
+        "tanggal_daftar",
+        "nama_santri",
+        "nama_panggilan",
+        "tanggal_lahir",
+        "jenis_kelamin",
+        "alamat",
+        "nama_wali",
+        "hubungan_wali",
+        "no_wa_wali",
+        "email_wali",
+        "kemampuan_awal",
+        "kelas_saat_ini",
+        "program",
+        "status_santri",
+        "tanggal_mulai",
+        "persetujuan_data",
+        "waktu_persetujuan",
+        "persetujuan_foto",
+        "catatan_admin",
+        "registration_ref",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable change log tracking registration verifications, student record edits, news updates, and website updates.",
+      "type": "object",
+      "properties": {
+        "tanggal": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "jenis_perubahan": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "ringkasan": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "nama_petugas": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "uid_petugas": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "tanggal",
+        "target_id",
+        "jenis_perubahan",
+        "ringkasan",
+        "nama_petugas",
+        "uid_petugas"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator document keyed by Firebase Auth UID or verified email.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "peran": {
+          "type": "string",
+          "enum": ["Penanggung Jawab", "Admin Administrasi", "Pengelola Website"]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "nama",
+        "peran",
+        "created_at"
+      ]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": {
+        "$ref": "#/entities/SiteConfig"
+      },
+      "description": "Public website profile, programs, schedules, and institutional contact information."
+    },
+    "/news/{newsId}": {
+      "schema": {
+        "$ref": "#/entities/NewsItem"
+      },
+      "description": "TPQ Al Amin news and announcements. Public can read published articles; admins manage all."
+    },
+    "/admin_settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/AdminSheetSettings"
+      },
+      "description": "Admin-only Google Sheets integration metadata, webhook token, and linked spreadsheet references."
+    },
+    "/public_settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/PublicSheetWebhookConfig"
+      },
+      "description": "Publicly readable non-secret webhook endpoint settings for 24-hour new registration append."
+    },
+    "/registrations/{registrationId}": {
+      "schema": {
+        "$ref": "#/entities/Registration"
+      },
+      "description": "Incoming PPDB registrations. Public create-only; read/update/delete strictly restricted to verified admins."
+    },
+    "/students/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/Student"
+      },
+      "description": "Master registry of verified TPQ Al Amin students. Strictly admin-only."
+    },
+    "/audit_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/AuditLog"
+      },
+      "description": "Append-only administrative change logs. Strictly admin-only."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized pengurus accounts allowed to access the admin portal."
+    }
+  }
+}

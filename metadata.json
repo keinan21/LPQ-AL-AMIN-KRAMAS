@@ -1,0 +1,8 @@
+{
+  "name": "TPQ Al Amin — Website Informasi & Pendaftaran Santri",
+  "description": "Website informasi resmi, formulir pendaftaran santri baru digital (PPDB), dan portal administrasi pengurus TPQ Al Amin Kramas, Tembalang, Semarang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
