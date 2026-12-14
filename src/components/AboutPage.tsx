@@ -72,7 +72,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
           </div>
 
           <div className="card-soft card-soft-hover rounded-3xl p-6 space-y-2.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#9A7428] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#8A6420] flex items-center justify-center">
               <FileBadge2 className="w-5 h-5" />
             </div>
             <p className="text-xs text-[#5A665E]">Legalitas Resmi</p>
@@ -95,7 +95,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
           </div>
 
           <div className="card-soft card-soft-hover rounded-3xl p-6 space-y-2.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#9A7428] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#8A6420] flex items-center justify-center">
               <MapPin className="w-5 h-5" />
             </div>
             <p className="text-xs text-[#5A665E]">Wilayah &amp; Gedung</p>
@@ -109,7 +109,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
                 <RubElHizbEmblem className="w-3.5 h-3.5" />
                 <span>Unit Lembaga Pendidikan Al-Qur&apos;an</span>
               </div>
@@ -133,7 +133,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
                 <div className="h-full card-soft card-soft-hover rounded-3xl p-6 space-y-3 flex flex-col justify-between">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#9A7428]">
+                      <span className="font-semibold text-[#8A6420]">
                         {unit.rentang_usia}
                       </span>
                       <span className="font-mono text-[#14532D] tabular-nums">
@@ -185,7 +185,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
           </SoftReveal>
 
           <SoftReveal delay={0.08} className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
               <RubElHizbEmblem className="w-3.5 h-3.5" />
               <span>Sejarah Singkat Berdirinya Lembaga</span>
             </div>
@@ -241,7 +241,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
           <SoftReveal delay={0.08} className="lg:col-span-5 flex">
             <div className="card-soft rounded-3xl p-7 sm:p-8 space-y-6 flex flex-col justify-between w-full">
               <div className="space-y-4">
-                <p className="text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+                <p className="text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
                   Keunggulan &amp; Fasilitas LPQ
                 </p>
                 <div className="space-y-2.5">
@@ -281,7 +281,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
         {/* 5. 6 Syarat Utama Tercapainya Suatu Ilmu (Kitab Alala) & Kunci Ngaji KH M. Arwani Amin Kudus */}
         <section className="space-y-6">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
               <BookOpen className="w-3.5 h-3.5" />
               <span>Nasehat &amp; Adab Menuntut Ilmu</span>
             </div>
@@ -302,7 +302,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
                     className="bg-[#FAF7F2] rounded-2xl p-4 space-y-1 border border-[#E2DFD7]/70"
                   >
                     <p className="text-xs font-semibold text-[#0F3D2E]">
-                      <span className="font-mono text-[#9A7428] mr-1.5">
+                      <span className="font-mono text-[#8A6420] mr-1.5">
                         {idx + 1}.
                       </span>
                       {syarat.judul}{' '}
@@ -320,7 +320,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
 
             <div className="lg:col-span-4 bg-[#F7F1E3]/80 border border-[#C59B43]/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-4">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#9A7428] uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#8A6420] uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Kunci Ngaji Al-Qur&apos;an</span>
                 </div>
@@ -369,7 +369,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
                   key={idx}
                   className="py-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
                 >
-                  <dt className="text-xs font-semibold text-[#9A7428] shrink-0">
+                  <dt className="text-xs font-semibold text-[#8A6420] shrink-0">
                     {m.jabatan}
                   </dt>
                   <dd className="text-sm text-[#1F2924] sm:text-right">
@@ -398,7 +398,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
                   key={idx}
                   className="py-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
                 >
-                  <dt className="text-xs font-semibold text-[#9A7428] shrink-0">
+                  <dt className="text-xs font-semibold text-[#8A6420] shrink-0">
                     {m.jabatan}
                   </dt>
                   <dd className="text-sm text-[#1F2924] sm:text-right">
@@ -415,7 +415,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
         {/* 7. Galeri Foto Dokumentasi & Struktur Lembaga dari Kalender Resmi */}
         <section className="space-y-6">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
               <RubElHizbEmblem className="w-3.5 h-3.5" />
               <span>Galeri Dokumentasi Resmi</span>
             </div>
@@ -451,7 +451,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
                       <h3 className="font-display text-lg font-semibold text-[#0F3D2E] leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-xs font-medium text-[#9A7428]">
+                      <p className="text-xs font-medium text-[#8A6420]">
                         {item.subtitle}
                       </p>
                     </div>
@@ -492,7 +492,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
                   <h3 className="font-display text-xl font-semibold text-[#0F3D2E]">
                     {activePhoto.title}
                   </h3>
-                  <p className="text-xs text-[#9A7428] mt-0.5">
+                  <p className="text-xs text-[#8A6420] mt-0.5">
                     {activePhoto.subtitle}
                   </p>
                 </div>

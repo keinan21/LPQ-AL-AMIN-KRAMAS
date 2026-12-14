@@ -43,7 +43,7 @@ const COMPACT_FLOW = [
 ];
 
 const UNIT_BADGE_STYLES: Record<UnitCode, string> = {
-  TKQ: 'bg-[#F7F1E3] text-[#9A7428] border-[#C59B43]/30',
+  TKQ: 'bg-[#F7F1E3] text-[#8A6420] border-[#C59B43]/30',
   TPQ: 'bg-[#EFF4F0] text-[#14532D] border-[#14532D]/20',
   TQA: 'bg-[#0F3D2E] text-[#E3C178] border-[#0F3D2E]',
 };
@@ -110,20 +110,20 @@ export function RegistrationPage({ config }: RegistrationPageProps) {
           </div>
 
           <div className="card-soft rounded-3xl p-6 sm:p-7 flex items-start gap-4 border border-[#C59B43]/30">
-            <div className="w-12 h-12 rounded-2xl bg-[#F7F1E3] text-[#9A7428] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#F7F1E3] text-[#8A6420] flex items-center justify-center shrink-0">
               <UserCheck className="w-6 h-6" />
             </div>
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7428]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#8A6420]">
                 Opsi 2 di Formulir
               </p>
               <h2 className="font-display text-xl font-semibold text-[#0F3D2E]">
                 Pendataan Santri Lama
               </h2>
               <p className="text-sm text-[#5A665E] leading-relaxed">
-                Untuk santri yang sudah aktif mengaji agar biodata santri, NIK,
-                kontak orang tua, dan lampiran berkas terdata rapi dalam satu
-                Spreadsheet lembaga.
+                Untuk santri yang sudah aktif mengaji agar biodata santri,
+                kontak orang tua, dan berkas persyaratan terdata rapi dalam
+                satu Spreadsheet lembaga.
               </p>
             </div>
           </div>
@@ -202,7 +202,7 @@ export function RegistrationPage({ config }: RegistrationPageProps) {
             <div className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7428]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#8A6420]">
                     3 Formulir Resmi Sesuai Jenjang Usia
                   </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#0F3D2E]">
@@ -244,7 +244,7 @@ export function RegistrationPage({ config }: RegistrationPageProps) {
                             <h3 className="font-display text-2xl font-semibold text-[#0F3D2E]">
                               {unit.nama}
                             </h3>
-                            <p className="text-xs font-semibold text-[#9A7428]">
+                            <p className="text-xs font-semibold text-[#8A6420]">
                               {unit.kepanjangan} · {unit.rentang_usia}
                             </p>
                           </div>
@@ -321,7 +321,7 @@ export function RegistrationPage({ config }: RegistrationPageProps) {
         <SoftReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-5 card-soft rounded-3xl p-6 sm:p-7 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9A7428]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8A6420]">
                 <FileImage className="w-4 h-4" />
                 <span>3 Lampiran Input Gambar</span>
               </div>
@@ -356,11 +356,12 @@ export function RegistrationPage({ config }: RegistrationPageProps) {
                 </div>
                 <div className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E2DFD7]/70">
                   <p className="font-semibold text-[#0F3D2E] text-xs">
-                    3. Input Gambar Foto / Scan Kartu Keluarga (KK)
+                    3. Foto / Scan Kartu Keluarga (KK)
                   </p>
                   <p className="text-xs text-[#5A665E] mt-0.5">
-                    Verifikasi NIK santri serta data ayah, ibu, atau wali
-                    santri.
+                    Verifikasi data ayah, ibu, atau wali santri. Berkas
+                    diserahkan langsung ke pengurus, bukan lewat tautan Drive
+                    publik.
                   </p>
                 </div>
               </div>

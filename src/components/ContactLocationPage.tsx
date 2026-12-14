@@ -45,7 +45,7 @@ export function ContactLocationPage({ config }: ContactLocationPageProps) {
           {/* Contact Details */}
           <SoftReveal className="lg:col-span-5 space-y-5">
             <div className="card-soft rounded-3xl p-6 sm:p-7 space-y-3.5">
-              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#9A7428]">
+              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#8A6420]">
                 <MapPin className="w-4 h-4" />
                 <span>Alamat Gedung 2 Lantai LPQ</span>
               </div>

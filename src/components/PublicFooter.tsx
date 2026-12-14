@@ -1,6 +1,7 @@
 import { Lock, MapPin, MessageCircle } from 'lucide-react';
 import type { PublicPage, SiteConfig } from '../types/tpq';
 import { formatWhatsAppUrl } from '../lib/validation';
+import { pathFor } from '../lib/routes';
 import {
   KhatamDivider,
   RubElHizbEmblem,
@@ -16,6 +17,24 @@ export function PublicFooter({ config, onNavigate }: PublicFooterProps) {
   const go = (page: PublicPage) => {
     onNavigate(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    page: PublicPage
+  ) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    go(page);
   };
 
   return (
@@ -59,58 +78,58 @@ export function PublicFooter({ config, onNavigate }: PublicFooterProps) {
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
-                <button
-                  type="button"
-                  onClick={() => go('beranda')}
-                  className="hover:text-white hover:underline cursor-pointer"
+                <a
+                  href={pathFor('beranda')}
+                  onClick={(event) => handleLinkClick(event, 'beranda')}
+                  className="inline-block py-1 hover:text-white hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3C178] rounded"
                 >
                   Beranda
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => go('tentang')}
-                  className="hover:text-white hover:underline cursor-pointer"
+                <a
+                  href={pathFor('tentang')}
+                  onClick={(event) => handleLinkClick(event, 'tentang')}
+                  className="inline-block py-1 hover:text-white hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3C178] rounded"
                 >
                   Profil Lembaga &amp; Sejarah
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => go('program')}
-                  className="hover:text-white hover:underline cursor-pointer"
+                <a
+                  href={pathFor('program')}
+                  onClick={(event) => handleLinkClick(event, 'program')}
+                  className="inline-block py-1 hover:text-white hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3C178] rounded"
                 >
                   Program &amp; Jadwal
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => go('berita')}
-                  className="hover:text-white hover:underline cursor-pointer"
+                <a
+                  href={pathFor('berita')}
+                  onClick={(event) => handleLinkClick(event, 'berita')}
+                  className="inline-block py-1 hover:text-white hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3C178] rounded"
                 >
                   Berita Kegiatan
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => go('pendaftaran')}
-                  className="hover:text-white hover:underline cursor-pointer"
+                <a
+                  href={pathFor('pendaftaran')}
+                  onClick={(event) => handleLinkClick(event, 'pendaftaran')}
+                  className="inline-block py-1 hover:text-white hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3C178] rounded"
                 >
                   Pendaftaran &amp; Pendataan
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => go('kontak')}
-                  className="hover:text-white hover:underline cursor-pointer"
+                <a
+                  href={pathFor('kontak')}
+                  onClick={(event) => handleLinkClick(event, 'kontak')}
+                  className="inline-block py-1 hover:text-white hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3C178] rounded"
                 >
                   Kontak &amp; Lokasi
-                </button>
+                </a>
               </li>
             </ul>
           </div>

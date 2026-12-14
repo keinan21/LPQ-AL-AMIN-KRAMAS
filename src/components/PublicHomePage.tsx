@@ -27,6 +27,8 @@ import {
   MIHRAB_SANCTUARY_IMAGE_PATH,
 } from '../data/defaultSiteConfig';
 import { formatWhatsAppUrl } from '../lib/validation';
+import { formatTanggal } from '../lib/formatTanggal';
+import { scrollToTop } from '../lib/scrollToTop';
 import {
   KhatamDivider,
   MihrabImageFrame,
@@ -51,7 +53,7 @@ export function PublicHomePage({
 }: PublicHomePageProps) {
   const go = (page: PublicPage) => {
     onNavigate(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const activePrograms = config.programs.filter((p) => p.aktif);
@@ -76,7 +78,7 @@ export function PublicHomePage({
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <SoftReveal immediate className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
                 <RubElHizbEmblem className="w-3.5 h-3.5 shrink-0" />
                 <span>{config.nama_yayasan}</span>
               </div>
@@ -93,7 +95,7 @@ export function PublicHomePage({
                 <button
                   type="button"
                   onClick={() => go('pendaftaran')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#14532D] text-white text-sm font-semibold rounded-full hover:bg-[#0F3D2E] shadow-[0_10px_24px_-10px_rgba(20,83,45,0.6)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#14532D] text-white text-sm font-semibold rounded-full hover:bg-[#0F3D2E] shadow-[0_10px_24px_-10px_rgba(20,83,45,0.6)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {config.pendaftaran_dibuka
                     ? 'Daftar Baru / Pendataan Santri'
@@ -103,7 +105,7 @@ export function PublicHomePage({
                 <button
                   type="button"
                   onClick={() => go('program')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/95 border border-[#E2DFD7]/80 text-[#0F3D2E] text-sm font-semibold rounded-full hover:bg-[#EFF4F0] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/95 border border-[#E2DFD7]/80 text-[#0F3D2E] text-sm font-semibold rounded-full hover:bg-[#EFF4F0] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <CalendarDays className="w-4 h-4 text-[#C59B43]" />
                   Program &amp; Jadwal
@@ -125,7 +127,7 @@ export function PublicHomePage({
                   <p className="text-xs text-[#5A665E] mt-0.5">Asatidz Bersertifikat</p>
                 </div>
                 <div>
-                  <p className="font-display text-2xl sm:text-3xl font-semibold text-[#9A7428]">
+                  <p className="font-display text-2xl sm:text-3xl font-semibold text-[#8A6420]">
                     {config.pendaftaran_dibuka ? 'Dibuka' : 'Tutup'}
                   </p>
                   <p className="text-xs text-[#5A665E] mt-0.5">Baru &amp; Santri Lama</p>
@@ -192,7 +194,7 @@ export function PublicHomePage({
                 onClick={() => go('program')}
                 className="flex items-center gap-3.5 text-left p-2 rounded-2xl hover:bg-[#FAF7F2] transition-colors group cursor-pointer"
               >
-                <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#9A7428] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#8A6420] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -232,7 +234,7 @@ export function PublicHomePage({
                 rel="noopener noreferrer"
                 className="flex items-center gap-3.5 text-left p-2 rounded-2xl hover:bg-[#FAF7F2] transition-colors group"
               >
-                <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#9A7428] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#8A6420] flex items-center justify-center shrink-0">
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -280,10 +282,13 @@ export function PublicHomePage({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {units.map((unit, idx) => (
                 <SoftReveal key={unit.id} delay={idx * 0.06}>
-                  <article
-                    onClick={() => go('pendaftaran')}
-                    className="h-full bg-white/[0.08] border border-white/15 rounded-3xl p-6 sm:p-7 hover:bg-white/[0.13] hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-4"
-                  >
+                  <article className="relative h-full bg-white/[0.08] border border-white/15 rounded-3xl p-6 sm:p-7 hover:bg-white/[0.13] hover:-translate-y-1 focus-within:-translate-y-1 transition-[transform,background-color,border-color] duration-200 flex flex-col justify-between space-y-4">
+                    <button
+                      type="button"
+                      onClick={() => go('pendaftaran')}
+                      aria-label={unit.nama}
+                      className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
+                    />
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2 text-xs text-[#E3C178]">
                         <span className="font-semibold tracking-wider uppercase">
@@ -342,10 +347,13 @@ export function PublicHomePage({
                 const Icon = PROGRAM_ICONS[idx % PROGRAM_ICONS.length];
                 return (
                   <SoftReveal key={program.id} delay={idx * 0.04}>
-                    <article
-                      onClick={() => go('program')}
-                      className="h-full bg-white/[0.06] border border-white/12 rounded-3xl p-6 hover:bg-white/[0.11] transition-all cursor-pointer flex flex-col justify-between space-y-4"
-                    >
+                    <article className="relative h-full bg-white/[0.06] border border-white/12 rounded-3xl p-6 hover:bg-white/[0.11] transition-[background-color,border-color] focus-within:bg-white/[0.11] flex flex-col justify-between space-y-4">
+                      <button
+                        type="button"
+                        onClick={() => go('program')}
+                        aria-label={program.nama}
+                        className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
+                      />
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-3">
                           <div className="w-10 h-10 rounded-2xl bg-[#C59B43]/20 text-[#E3C178] flex items-center justify-center">
@@ -394,7 +402,7 @@ export function PublicHomePage({
 
           <SoftReveal delay={0.08} className="lg:col-span-7 space-y-6">
             <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
                 <RubElHizbEmblem className="w-3.5 h-3.5" />
                 <span>Keunggulan &amp; Fasilitas Lembaga</span>
               </div>
@@ -463,7 +471,7 @@ export function PublicHomePage({
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 space-y-6">
         <SoftReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
               <RubElHizbEmblem className="w-3.5 h-3.5" />
               <span>Dokumentasi Lembaga</span>
             </div>
@@ -475,7 +483,7 @@ export function PublicHomePage({
           <button
             type="button"
             onClick={() => go('tentang')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#14532D] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-[#14532D] hover:underline whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D] rounded"
           >
             Lihat Galeri Lengkap
             <ArrowRight className="w-4 h-4" />
@@ -485,14 +493,21 @@ export function PublicHomePage({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {BROCHURE_GALLERY_ITEMS.slice(0, 3).map((item, idx) => (
             <SoftReveal key={item.id} delay={idx * 0.06}>
-              <article
-                onClick={() => go('tentang')}
-                className="h-full card-soft card-soft-hover rounded-3xl overflow-hidden flex flex-col cursor-pointer group"
-              >
+              <article className="relative h-full card-soft card-soft-hover rounded-3xl overflow-hidden flex flex-col group">
+                <button
+                  type="button"
+                  onClick={() => go('tentang')}
+                  aria-label={item.title}
+                  className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
+                />
                 <div className="aspect-[4/3] bg-[#0F3D2E] overflow-hidden">
                   <img
                     src={item.src}
                     alt={item.title}
+                    width={1200}
+                    height={896}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
@@ -520,7 +535,7 @@ export function PublicHomePage({
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-8">
           <SoftReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
                 <RubElHizbEmblem className="w-3.5 h-3.5" />
                 <span>Kabar &amp; Pengumuman</span>
               </div>
@@ -532,7 +547,7 @@ export function PublicHomePage({
             <button
               type="button"
               onClick={() => go('berita')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#14532D] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-[#14532D] hover:underline whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D] rounded"
             >
               Semua Berita
               <Newspaper className="w-4 h-4" />
@@ -542,14 +557,21 @@ export function PublicHomePage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {leadNews && (
               <SoftReveal className="lg:col-span-7 flex">
-                <article
-                  onClick={() => go('berita')}
-                  className="card-soft card-soft-hover rounded-3xl overflow-hidden flex flex-col w-full cursor-pointer group"
-                >
+                <article className="relative card-soft card-soft-hover rounded-3xl overflow-hidden flex flex-col w-full group">
+                  <button
+                    type="button"
+                    onClick={() => go('berita')}
+                    aria-label={leadNews.judul}
+                    className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
+                  />
                   <div className="aspect-[16/9] bg-[#EFF4F0] overflow-hidden">
                     <img
                       src={IQRA_STUDY_IMAGE_PATH}
-                      alt={leadNews.judul}
+                      alt=""
+                      width={1376}
+                      height={768}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
@@ -562,7 +584,7 @@ export function PublicHomePage({
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="font-mono tabular-nums">
-                          {leadNews.tanggal_publikasi}
+                          {formatTanggal(leadNews.tanggal_publikasi)}
                         </span>
                       </div>
                       <h3 className="font-display text-2xl font-semibold text-[#1F2924] leading-snug">
@@ -584,10 +606,13 @@ export function PublicHomePage({
             <div className="lg:col-span-5 flex flex-col gap-5">
               {secondaryNews.map((item, idx) => (
                 <SoftReveal key={item.id} delay={0.08 * (idx + 1)} className="flex-1 flex">
-                  <article
-                    onClick={() => go('berita')}
-                    className="card-soft card-soft-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between w-full cursor-pointer"
-                  >
+                  <article className="relative card-soft card-soft-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between w-full">
+                    <button
+                      type="button"
+                      onClick={() => go('berita')}
+                      aria-label={item.judul}
+                      className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
+                    />
                     <div className="space-y-2">
                       <div className="flex items-center gap-2 text-xs text-[#5A665E]">
                         <span className="font-semibold text-[#14532D]">
@@ -595,7 +620,7 @@ export function PublicHomePage({
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="font-mono tabular-nums">
-                          {item.tanggal_publikasi}
+                          {formatTanggal(item.tanggal_publikasi)}
                         </span>
                       </div>
                       <h3 className="font-display text-lg font-semibold text-[#1F2924] leading-snug">
@@ -645,7 +670,7 @@ export function PublicHomePage({
               <button
                 type="button"
                 onClick={() => go('pendaftaran')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#14532D] text-white text-sm font-semibold rounded-full hover:bg-[#0F3D2E] shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#14532D] text-white text-sm font-semibold rounded-full hover:bg-[#0F3D2E] shadow-sm transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {config.pendaftaran_dibuka
                   ? 'Pilih Formulir Unit (TKQ/TPQ/TQA)'

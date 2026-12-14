@@ -89,7 +89,7 @@ export function ProgramsSchedulePage({
         {/* 1. 6 Program Unggulan */}
         <section className="space-y-6">
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
               <RubElHizbEmblem className="w-3.5 h-3.5" />
               <span>6 Program Unggulan</span>
             </div>
@@ -114,7 +114,7 @@ export function ProgramsSchedulePage({
                           <div className="w-12 h-12 rounded-2xl bg-[#EFF4F0] text-[#14532D] flex items-center justify-center">
                             <Icon className="w-5 h-5" />
                           </div>
-                          <span className="font-mono text-xs text-[#9A7428] tabular-nums">
+                          <span className="font-mono text-xs text-[#8A6420] tabular-nums">
                             Program {String(index + 1).padStart(2, '0')}
                           </span>
                         </div>
@@ -181,7 +181,7 @@ export function ProgramsSchedulePage({
                   <div className="h-full card-soft card-soft-hover rounded-3xl p-6 sm:p-7 space-y-4 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-[#9A7428] uppercase tracking-wider">
+                        <span className="font-semibold text-[#8A6420] uppercase tracking-wider">
                           {row.hari}
                         </span>
                         <span className="inline-flex items-center gap-1.5 font-mono text-[#14532D] tabular-nums">
@@ -209,7 +209,7 @@ export function ProgramsSchedulePage({
         {/* 3. Rangkaian Kegiatan Harian, Mingguan/Bulanan, dan Tahunan */}
         <section className="space-y-6">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#9A7428]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8A6420]">
               <CalendarHeart className="w-4 h-4" />
               <span>Agenda &amp; Pembinaan Santri</span>
             </div>

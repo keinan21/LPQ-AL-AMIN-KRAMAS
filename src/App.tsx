@@ -18,6 +18,7 @@ import {
   testConnection,
 } from './lib/firebase';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { applyPageMeta, pageFromLocation, pathFor } from './lib/routes';
 import { PublicNavbar } from './components/PublicNavbar';
 import { PublicFooter } from './components/PublicFooter';
 import { PublicHomePage } from './components/PublicHomePage';
@@ -39,11 +40,7 @@ const VALID_PAGES: PublicPage[] = [
 ];
 
 function getInitialPage(): PublicPage {
-  const hash = window.location.hash.replace('#', '').toLowerCase();
-  if (VALID_PAGES.includes(hash as PublicPage)) {
-    return hash as PublicPage;
-  }
-  return 'beranda';
+  return pageFromLocation(window.location.pathname, window.location.hash);
 }
 
 function TpqApplication() {
@@ -51,6 +48,7 @@ function TpqApplication() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
   const [configInitializedInDb, setConfigInitializedInDb] = useState(false);
   const [dbNewsItems, setDbNewsItems] = useState<NewsItem[]>([]);
+  const [newsLoading, setNewsLoading] = useState(true);
 
   useEffect(() => {
     testConnection();
@@ -132,8 +130,10 @@ function TpqApplication() {
           (b.tanggal_publikasi || '').localeCompare(a.tanggal_publikasi || '')
         );
         setDbNewsItems(items);
+        setNewsLoading(false);
       },
       (err) => {
+        setNewsLoading(false);
         handleFirestoreError(err, OperationType.LIST, 'news');
       }
     );
@@ -144,19 +144,39 @@ function TpqApplication() {
     };
   }, []);
 
+  // One-time cleanup of legacy hash links (#tentang, #berita, ...) so shared
+  // URLs from the old build land on the canonical path without a visible hop.
   useEffect(() => {
-    const onHashChange = () => {
+    if (window.location.hash && window.location.pathname === '/') {
+      const legacy = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+      if (VALID_PAGES.includes(legacy as PublicPage)) {
+        window.history.replaceState(
+          null,
+          '',
+          pathFor(legacy as PublicPage) + window.location.search
+        );
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
       setCurrentPage(getInitialPage());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  // Keep <title>, description, canonical and social tags on the active route.
+  useEffect(() => {
+    applyPageMeta(currentPage);
+  }, [currentPage]);
 
   const handleNavigate = (page: PublicPage) => {
     setCurrentPage(page);
-    const nextHash = page === 'beranda' ? '' : `#${page}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash || window.location.pathname);
+    const nextPath = pathFor(page);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath + window.location.search);
     }
   };
 
@@ -173,6 +193,10 @@ function TpqApplication() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1F2924]">
+      <a href="#main-content" className="skip-link">
+        Langsung ke konten utama
+      </a>
+
       <PublicNavbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
@@ -180,7 +204,7 @@ function TpqApplication() {
         registrationOpen={siteConfig.pendaftaran_dibuka}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         {currentPage === 'beranda' && (
           <PublicHomePage
             config={siteConfig}
@@ -198,7 +222,11 @@ function TpqApplication() {
           />
         )}
         {currentPage === 'berita' && (
-          <NewsPage config={siteConfig} newsItems={effectiveNewsItems} />
+          <NewsPage
+            config={siteConfig}
+            newsItems={effectiveNewsItems}
+            loading={newsLoading && dbNewsItems.length === 0}
+          />
         )}
         {currentPage === 'pendaftaran' && (
           <RegistrationPage config={siteConfig} />

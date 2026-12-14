@@ -8,10 +8,12 @@ import {
   LANTERN_ARCH_IMAGE_PATH,
 } from '../data/defaultSiteConfig';
 import { IslamicPageBanner, SoftReveal } from './IslamicOrnaments';
+import { useModalA11y } from '../lib/useModalA11y';
 
 interface NewsPageProps {
   config: SiteConfig;
   newsItems: NewsItem[];
+  loading?: boolean;
 }
 
 const CATEGORIES: ('Semua' | NewsCategory)[] = [
@@ -33,12 +35,15 @@ function getArticleImage(category: NewsCategory): string {
   }
 }
 
-export function NewsPage({ config, newsItems }: NewsPageProps) {
+export function NewsPage({ config, newsItems, loading = false }: NewsPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | NewsCategory>(
     'Semua'
   );
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
   const prefersReduced = useReducedMotion();
+  const readerRef = useModalA11y<HTMLDivElement>(Boolean(activeArticle), () =>
+    setActiveArticle(null)
+  );
 
   const publishedNews = useMemo(
     () => newsItems.filter((n) => n.dipublikasikan),
@@ -86,8 +91,22 @@ export function NewsPage({ config, newsItems }: NewsPageProps) {
         </div>
 
         {/* Articles */}
-        {filteredNews.length === 0 ? (
-          <div className="card-soft rounded-3xl p-12 text-center space-y-2">
+        {loading && filteredNews.length === 0 ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="card-soft rounded-3xl p-12 text-center space-y-3"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block w-6 h-6 rounded-full border-2 border-[#14532D]/25 border-t-[#14532D] animate-spin motion-reduce:animate-none"
+            />
+            <p className="text-sm font-medium text-[#5A665E]">
+              Memuat berita terbaru…
+            </p>
+          </div>
+        ) : filteredNews.length === 0 ? (
+          <div className="card-soft rounded-3xl p-12 text-center space-y-2" role="status" aria-live="polite">
             <Newspaper className="w-8 h-8 text-[#14532D] mx-auto" />
             <p className="text-sm font-semibold text-[#1F2924]">
               {publishedNews.length === 0 || selectedCategory === 'Semua'
@@ -206,13 +225,16 @@ export function NewsPage({ config, newsItems }: NewsPageProps) {
         <AnimatePresence>
           {activeArticle && (
             <motion.div
+              ref={readerRef}
+              tabIndex={-1}
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={prefersReduced ? undefined : { opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 focus:outline-none"
               role="dialog"
               aria-modal="true"
+              aria-label={activeArticle.judul}
               onClick={() => setActiveArticle(null)}
             >
               <motion.article
