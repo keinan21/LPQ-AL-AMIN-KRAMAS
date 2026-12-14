@@ -135,7 +135,7 @@ export function AdminPortal({ config, onNavigate }: AdminPortalProps) {
           batch.set(doc(db, 'site_config', 'public'), {
             ...DEFAULT_SITE_CONFIG,
             updated_at: serverTimestamp(),
-            updated_by: user.email || user.uid,
+            updated_by: user.uid,
           });
           if (newsSnap.empty) {
             for (const item of DEFAULT_NEWS_ITEMS) {

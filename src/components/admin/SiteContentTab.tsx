@@ -68,6 +68,13 @@ interface SiteContentTabProps {
   adminUser: { uid: string; email: string; name: string };
 }
 
+// Emits exactly the fields firestore.rules validates for `units[]`. Legacy
+// documents with extra keys used to be spread through and would now be
+// rejected on save, so the shape is built explicitly and clipped to the rule
+// length caps.
+const clip = (value: string | undefined, max: number): string =>
+  (value || '').trim().slice(0, max);
+
 function normalizeUnits(sourceUnits?: LpqUnit[]): LpqUnit[] {
   const order: UnitCode[] = ['TKQ', 'TPQ', 'TQA'];
   return order.map((code) => {
@@ -80,12 +87,15 @@ function normalizeUnits(sourceUnits?: LpqUnit[]): LpqUnit[] {
         gform_edit_url: '',
       };
     return {
-      ...fallback,
-      ...(existing || {}),
       id: code,
-      gform_url: existing?.gform_url || '',
-      gform_id: existing?.gform_id || '',
-      gform_edit_url: existing?.gform_edit_url || '',
+      nama: clip(existing?.nama ?? fallback.nama, 80),
+      kepanjangan: clip(existing?.kepanjangan ?? fallback.kepanjangan, 120),
+      nspq: clip(existing?.nspq ?? fallback.nspq, 40),
+      rentang_usia: clip(existing?.rentang_usia ?? fallback.rentang_usia, 60),
+      deskripsi: clip(existing?.deskripsi ?? fallback.deskripsi, 400),
+      gform_url: clip(existing?.gform_url ?? '', 350),
+      gform_id: clip(existing?.gform_id ?? '', 128),
+      gform_edit_url: clip(existing?.gform_edit_url ?? '', 350),
     };
   });
 }
@@ -342,7 +352,7 @@ export function SiteContentTab({
         .filter((s) => s.kelas.length > 0 || s.hari.length > 0)
         .slice(0, 30),
       updated_at: serverTimestamp(),
-      updated_by: adminUser.email || adminUser.uid,
+      updated_by: adminUser.uid,
     };
   };
 

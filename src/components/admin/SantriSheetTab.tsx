@@ -193,7 +193,7 @@ export function SantriSheetTab({
         last_synced_at: nowIso,
         sync_hashes_json: JSON.stringify(nextMap).slice(0, 99000),
         updated_at: serverTimestamp(),
-        updated_by: (adminUser.email || adminUser.uid).slice(0, 128),
+        updated_by: adminUser.uid.slice(0, 128),
       });
     },
     [adminUser.email, adminUser.uid]
