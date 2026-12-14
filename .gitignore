@@ -13,3 +13,4 @@ coverage/
 # locally installed agent skills (npx skills add)
 .agents/
 skills-lock.json
+.hallmark/
