@@ -9,3 +9,7 @@ coverage/
 .aistudio/
 .firebase/
 *.zip
+
+# locally installed agent skills (npx skills add)
+.agents/
+skills-lock.json

@@ -89,9 +89,14 @@ export function ProgramsSchedulePage({
         {/* 1. 6 Program Unggulan */}
         <section className="space-y-6">
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gold-deep">
-              <RubElHizbEmblem className="w-3.5 h-3.5" />
-              <span>6 Program Unggulan</span>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gold-deep">
+                <RubElHizbEmblem className="w-3.5 h-3.5" />
+                <span>6 Program Unggulan</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-forest-deep">
+                Kurikulum &amp; Materi
+              </h2>
             </div>
             <span className="text-xs text-ink-muted tabular-nums">
               {activePrograms.length} program aktif
@@ -118,9 +123,9 @@ export function ProgramsSchedulePage({
                             Program {String(index + 1).padStart(2, '0')}
                           </span>
                         </div>
-                        <h2 className="font-display text-xl font-semibold text-forest-deep">
+                        <h3 className="font-display text-xl font-semibold text-forest-deep">
                           {prog.nama}
-                        </h2>
+                        </h3>
                         <p className="text-sm text-ink-muted leading-relaxed">
                           {prog.deskripsi}
                         </p>
@@ -145,7 +150,7 @@ export function ProgramsSchedulePage({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-forest-deep">
-                Waktu Pendidikan &amp; Jadwal Unit
+                Waktu Pendidikan per Unit
               </h2>
               <p className="text-sm text-ink-muted mt-1">
                 {config.jam_pelayanan}
@@ -214,7 +219,7 @@ export function ProgramsSchedulePage({
               <span>Agenda &amp; Pembinaan Santri</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-forest-deep">
-              Kegiatan Harian, Mingguan &amp; Tahunan
+              Kegiatan
             </h2>
           </div>
 

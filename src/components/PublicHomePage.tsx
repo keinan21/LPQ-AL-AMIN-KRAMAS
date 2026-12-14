@@ -1,26 +1,18 @@
 import {
   ArrowRight,
   Award,
-  BookMarked,
-  BookOpen,
   BookOpenCheck,
-  Building2,
   CalendarDays,
-  CheckCircle2,
   Clock,
   Compass,
-  Feather,
   GraduationCap,
-  HeartHandshake,
   MapPin,
   MessageCircle,
   Newspaper,
   ShieldCheck,
-  Sprout,
 } from 'lucide-react';
 import type { NewsItem, PublicPage, SiteConfig } from '../types/tpq';
 import {
-  BROCHURE_GALLERY_ITEMS,
   HERO_IMAGE_PATH,
   IQRA_STUDY_IMAGE_PATH,
   LANTERN_ARCH_IMAGE_PATH,
@@ -43,7 +35,6 @@ interface PublicHomePageProps {
   onNavigate: (page: PublicPage) => void;
 }
 
-const PROGRAM_ICONS = [BookOpen, BookMarked, HeartHandshake, Feather, Sprout, Award];
 const VALUE_ICONS = [BookOpenCheck, GraduationCap, Award, ShieldCheck];
 
 export function PublicHomePage({
@@ -56,7 +47,6 @@ export function PublicHomePage({
     scrollToTop();
   };
 
-  const activePrograms = config.programs.filter((p) => p.aktif);
   const units = config.units || [];
   const configuredFormCount = units.filter((u) => u.gform_url.trim().length > 0).length;
   const latestNews = newsItems.filter((n) => n.dipublikasikan).slice(0, 3);
@@ -255,7 +245,7 @@ export function PublicHomePage({
         <SoftWaveDivider fillColor="#0F3D2E" bgClassName="bg-transparent" />
       </section>
 
-      {/* 3. Deep Emerald Contrast Band: 3 Unit Pendidikan Kemenag & 6 Program Unggulan */}
+      {/* 3. Deep Emerald Contrast Band: 3 Unit Pendidikan Kemenag */}
       <section className="bg-forest-deep bg-islamic-lattice-dark text-canvas py-12 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
           {/* 3 Official Units */}
@@ -287,8 +277,8 @@ export function PublicHomePage({
                   <article className="relative h-full bg-white/[0.08] border border-white/15 rounded-3xl p-6 sm:p-7 hover:bg-white/[0.13] hover:-translate-y-1 focus-within:-translate-y-1 transition-[transform,background-color,border-color] duration-200 flex flex-col justify-between space-y-4">
                     <button
                       type="button"
-                      onClick={() => go('pendaftaran')}
-                      aria-label={unit.nama}
+                      onClick={() => go('program')}
+                      aria-label={`${unit.nama} — lihat kurikulum`}
                       className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
                     />
                     <div className="space-y-3">
@@ -313,7 +303,7 @@ export function PublicHomePage({
                       </p>
                     </div>
                     <div className="pt-3.5 border-t border-white/10 flex items-center justify-between text-xs text-gold-light">
-                      <span>Daftar Baru / Pendataan Lama</span>
+                      <span>Lihat kurikulum</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </article>
@@ -322,67 +312,6 @@ export function PublicHomePage({
             </div>
           </div>
 
-          {/* 6 Program Unggulan */}
-          <div className="space-y-7 pt-4 border-t border-white/15">
-            <SoftReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold tracking-wider uppercase text-gold-light">
-                  Program Unggulan Lembaga
-                </p>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                  Kurikulum Terpadu &amp; Pembiasaan Ibadah
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => go('program')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 border border-white/20 text-white text-xs font-semibold rounded-full hover:bg-white/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Lihat Jadwal &amp; Kegiatan
-                <ArrowRight className="w-3.5 h-3.5 text-gold-light" />
-              </button>
-            </SoftReveal>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {activePrograms.map((program, idx) => {
-                const Icon = PROGRAM_ICONS[idx % PROGRAM_ICONS.length];
-                return (
-                  <SoftReveal key={program.id} delay={idx * 0.04}>
-                    <article className="relative h-full bg-white/[0.06] border border-white/12 rounded-3xl p-6 hover:bg-white/[0.11] transition-[background-color,border-color] focus-within:bg-white/[0.11] flex flex-col justify-between space-y-4">
-                      <button
-                        type="button"
-                        onClick={() => go('program')}
-                        aria-label={program.nama}
-                        className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
-                      />
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="w-10 h-10 rounded-2xl bg-gold/20 text-gold-light flex items-center justify-center">
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <span className="font-mono text-xs text-gold-light tabular-nums">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
-                        </div>
-                        <h4 className="font-display text-lg font-semibold text-white">
-                          {program.nama}
-                        </h4>
-                        <p className="text-sm text-white/80 leading-relaxed line-clamp-2">
-                          {program.deskripsi}
-                        </p>
-                      </div>
-                      {program.catatan && (
-                        <p className="pt-3 border-t border-white/10 text-xs text-gold-light/95 truncate">
-                          {program.catatan}
-                        </p>
-                      )}
-                    </article>
-                  </SoftReveal>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -406,14 +335,11 @@ export function PublicHomePage({
             <div className="space-y-2.5">
               <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gold-deep">
                 <RubElHizbEmblem className="w-3.5 h-3.5" />
-                <span>Keunggulan &amp; Fasilitas Lembaga</span>
+                <span>Keunggulan Lembaga</span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-forest-deep text-balance">
                 Dibimbing Asatidz Pesantren &amp; Metode Yanbu&apos;a
               </h2>
-              <p className="text-base text-ink-muted leading-relaxed max-w-xl">
-                {config.tujuan_lembaga}
-              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -437,24 +363,6 @@ export function PublicHomePage({
                 })}
             </div>
 
-            {(config.fasilitas || []).length > 0 && (
-              <div className="bg-subtle/80 border border-forest/15 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-forest-deep">
-                <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Building2 className="w-4 h-4 text-gold" />
-                  Fasilitas:
-                </span>
-                {(config.fasilitas || []).map((fas, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-1.5 text-ink"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-forest" />
-                    {fas}
-                  </span>
-                ))}
-              </div>
-            )}
-
             <div>
               <button
                 type="button"
@@ -469,70 +377,11 @@ export function PublicHomePage({
         </div>
       </section>
 
-      {/* 5. Galeri Struktur & Dokumentasi Brosur */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 space-y-6">
-        <SoftReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gold-deep">
-              <RubElHizbEmblem className="w-3.5 h-3.5" />
-              <span>Dokumentasi Lembaga</span>
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-forest-deep">
-              Kebersamaan Pimpinan, Asatidz, Santri &amp; Wali Santri
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => go('tentang')}
-            className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-forest hover:underline whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest rounded"
-          >
-            Lihat Galeri Lengkap
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </SoftReveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {BROCHURE_GALLERY_ITEMS.slice(0, 3).map((item, idx) => (
-            <SoftReveal key={item.id} delay={idx * 0.06}>
-              <article className="relative h-full card-soft card-soft-hover rounded-3xl overflow-hidden flex flex-col group">
-                <button
-                  type="button"
-                  onClick={() => go('tentang')}
-                  aria-label={item.title}
-                  className="absolute inset-0 z-10 rounded-3xl cursor-pointer focus-visible:outline-offset-[-6px]"
-                />
-                <div className="aspect-[4/3] bg-forest-deep overflow-hidden">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    width={1200}
-                    height={896}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-5 space-y-1.5 flex-1">
-                  <h3 className="font-display text-base font-semibold text-forest-deep leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
-                    {item.subtitle}
-                  </p>
-                </div>
-              </article>
-            </SoftReveal>
-          ))}
-        </div>
-      </section>
-
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <KhatamDivider />
       </div>
 
-      {/* 6. Kabar Kegiatan Terbaru */}
+      {/* 5. Kabar Kegiatan Terbaru */}
       {latestNews.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-8">
           <SoftReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -644,7 +493,7 @@ export function PublicHomePage({
         </section>
       )}
 
-      {/* 7. Registration & Santri Lama Data Collection Invitation */}
+      {/* 6. Registration & Santri Lama Data Collection Invitation */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
         <SoftReveal>
           <div className="bg-subtle bg-islamic-lattice-light border border-gold/35 rounded-3xl p-7 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_14px_34px_-18px_rgba(15,61,46,0.12)]">
