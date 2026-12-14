@@ -18,6 +18,8 @@
   /* Darkened from #9A7428 so small gold labels clear 4.5:1 on cream/card surfaces */
   --color-gold-deep: #8A6420;
   --color-gold-soft: #F7F1E3;
+  --color-gold-light: #E3C178;
+  --color-gold-hover: #D6AE58;
 }
 
 @layer base {

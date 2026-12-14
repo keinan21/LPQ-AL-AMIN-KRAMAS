@@ -10,6 +10,15 @@ export const SITE_URL = 'https://lpq-al-amin-kramas.web.app';
 export const SITE_NAME = 'LPQ Al Amin Kramas';
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
+/**
+ * Largest-contentful-paint image per route. The shell is client-rendered, so a
+ * hero image is normally only discovered after JS runs; prerendered HTML
+ * preloads it instead, which cuts mobile-friendly LCP by a full round trip.
+ */
+export const PAGE_PRELOAD_IMAGE: Partial<Record<PublicPage, string>> = {
+  beranda: '/src/assets/images/tpq_mihrab_sanctuary_1796459736400.webp',
+};
+
 export const PAGE_PATHS: Record<PublicPage, string> = {
   beranda: '/',
   tentang: '/profil-lembaga',

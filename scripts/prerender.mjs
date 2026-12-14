@@ -25,7 +25,8 @@ const routes = await import(
   process.exit(1);
 });
 
-const { PAGE_PATHS, PAGE_META, PAGE_LABELS, SITE_URL } = routes;
+const { PAGE_PATHS, PAGE_META, PAGE_LABELS, PAGE_PRELOAD_IMAGE, SITE_URL } =
+  routes;
 
 const PUBLIC_PAGES = ['beranda', 'tentang', 'program', 'berita', 'pendaftaran', 'kontak'];
 // Admin is emitted too, but as a noindex shell so the hosted /admin URL is
@@ -52,6 +53,15 @@ function setMeta(html, attr, key, content) {
   const tag = `<meta ${attr}="${key}" content="${escaped}" />`;
   if (re.test(html)) return html.replace(re, tag);
   return html.replace('</head>', `  ${tag}\n  </head>`);
+}
+
+function setPreloadImage(html, href) {
+  const re = /<link rel="preload" as="image"[^>]*>/;
+  if (!href) return re.test(html) ? html.replace(re, '') : html;
+  const tag = `<link rel="preload" as="image" href="${href}" />`;
+  return re.test(html)
+    ? html.replace(re, tag)
+    : html.replace('</head>', `  ${tag}\n  </head>`);
 }
 
 function setCanonical(html, href) {
@@ -111,6 +121,7 @@ for (const page of ALL_PAGES) {
   html = setMeta(html, 'name', 'twitter:title', meta.title);
   html = setMeta(html, 'name', 'twitter:description', meta.description);
   html = setCanonical(html, canonical);
+  html = setPreloadImage(html, PAGE_PRELOAD_IMAGE[page]);
   html = meta.noindex ? html.replace(/<script type="application\/ld\+json" data-route-breadcrumb>[\s\S]*?<\/script>/, '') : setBreadcrumb(html, page);
 
   if (routePath === '/') {

@@ -1,22 +1,10 @@
-import { useEffect, useState } from 'react';
-import {
-  collection,
-  doc,
-  onSnapshot,
-  query,
-  where,
-} from 'firebase/firestore';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { NewsItem, PublicPage, SiteConfig } from './types/tpq';
 import {
   DEFAULT_NEWS_ITEMS,
   DEFAULT_SITE_CONFIG,
 } from './data/defaultSiteConfig';
-import {
-  db,
-  handleFirestoreError,
-  OperationType,
-  testConnection,
-} from './lib/firebase';
+import { usePublicContent } from './lib/usePublicContent';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { applyPageMeta, pageFromLocation, pathFor } from './lib/routes';
 import { PublicNavbar } from './components/PublicNavbar';
@@ -27,7 +15,12 @@ import { ProgramsSchedulePage } from './components/ProgramsSchedulePage';
 import { NewsPage } from './components/NewsPage';
 import { RegistrationPage } from './components/RegistrationPage';
 import { ContactLocationPage } from './components/ContactLocationPage';
-import { AdminPortal } from './components/AdminPortal';
+// The admin portal (auth, CRUD tables, config editor) is ~4.8k lines that a
+// public visitor never uses. Loading it on demand keeps it out of the initial
+// bundle while the /admin route still works on a direct load.
+const AdminPortal = lazy(() =>
+  import('./components/AdminPortal').then((module) => ({ default: module.AdminPortal }))
+);
 
 const VALID_PAGES: PublicPage[] = [
   'beranda',
@@ -45,104 +38,11 @@ function getInitialPage(): PublicPage {
 
 function TpqApplication() {
   const [currentPage, setCurrentPage] = useState<PublicPage>(getInitialPage);
-  const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
-  const [configInitializedInDb, setConfigInitializedInDb] = useState(false);
-  const [dbNewsItems, setDbNewsItems] = useState<NewsItem[]>([]);
-  const [newsLoading, setNewsLoading] = useState(true);
+  // Live Firestore content is loaded after the first paint; until then the
+  // bundled defaults render, so no state here blocks the shell.
+  const { siteConfig, configInitializedInDb, dbNewsItems, newsLoading } =
+    usePublicContent();
 
-  useEffect(() => {
-    testConnection();
-
-    const unsubConfig = onSnapshot(
-      doc(db, 'site_config', 'public'),
-      (snap) => {
-        if (snap.exists()) {
-          setConfigInitializedInDb(true);
-          const data = snap.data() as Partial<SiteConfig>;
-          const hasMultiUnit =
-            Array.isArray(data.units) && data.units.length > 0;
-
-          if (!hasMultiUnit) {
-            // Upgrade legacy single-TPQ document view seamlessly to LPQ Al Amin Kramas
-            // while preserving any existing Google Form URL inside the TPQ unit slot.
-            const legacyUrl = (data.gform_url || '').trim();
-            const legacyId = (data.gform_id || '').trim();
-            const legacyEdit = (data.gform_edit_url || '').trim();
-            const upgradedUnits = (DEFAULT_SITE_CONFIG.units || []).map((u) =>
-              u.id === 'TPQ' && legacyUrl
-                ? {
-                    ...u,
-                    gform_url: legacyUrl,
-                    gform_id: legacyId,
-                    gform_edit_url: legacyEdit,
-                  }
-                : u
-            );
-            setSiteConfig({
-              ...DEFAULT_SITE_CONFIG,
-              pendaftaran_dibuka:
-                data.pendaftaran_dibuka ?? DEFAULT_SITE_CONFIG.pendaftaran_dibuka,
-              gform_url: legacyUrl,
-              gform_id: legacyId,
-              gform_edit_url: legacyEdit,
-              units: upgradedUnits,
-            });
-          } else {
-            setSiteConfig({
-              ...DEFAULT_SITE_CONFIG,
-              ...data,
-              misi:
-                Array.isArray(data.misi) && data.misi.length > 0
-                  ? data.misi
-                  : DEFAULT_SITE_CONFIG.misi,
-              nilai_lembaga:
-                Array.isArray(data.nilai_lembaga) &&
-                data.nilai_lembaga.length > 0
-                  ? data.nilai_lembaga
-                  : DEFAULT_SITE_CONFIG.nilai_lembaga,
-              units: data.units,
-              programs:
-                Array.isArray(data.programs) && data.programs.length > 0
-                  ? data.programs
-                  : DEFAULT_SITE_CONFIG.programs,
-              schedules:
-                Array.isArray(data.schedules) && data.schedules.length > 0
-                  ? data.schedules
-                  : DEFAULT_SITE_CONFIG.schedules,
-            });
-          }
-        } else {
-          setConfigInitializedInDb(false);
-        }
-      },
-      (err) => {
-        handleFirestoreError(err, OperationType.GET, 'site_config/public');
-      }
-    );
-
-    const unsubNews = onSnapshot(
-      query(collection(db, 'news'), where('dipublikasikan', '==', true)),
-      (snap) => {
-        const items = snap.docs.map(
-          (d) => ({ id: d.id, ...d.data() }) as NewsItem
-        );
-        items.sort((a, b) =>
-          (b.tanggal_publikasi || '').localeCompare(a.tanggal_publikasi || '')
-        );
-        setDbNewsItems(items);
-        setNewsLoading(false);
-      },
-      (err) => {
-        setNewsLoading(false);
-        handleFirestoreError(err, OperationType.LIST, 'news');
-      }
-    );
-
-    return () => {
-      unsubConfig();
-      unsubNews();
-    };
-  }, []);
 
   // One-time cleanup of legacy hash links (#tentang, #berita, ...) so shared
   // URLs from the old build land on the canonical path without a visible hop.
@@ -188,11 +88,23 @@ function TpqApplication() {
       : dbNewsItems;
 
   if (currentPage === 'admin') {
-    return <AdminPortal config={siteConfig} onNavigate={handleNavigate} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex items-center justify-center bg-canvas text-forest">
+            <p role="status" className="text-sm font-medium">
+              Memuat portal pengurus…
+            </p>
+          </div>
+        }
+      >
+        <AdminPortal config={siteConfig} onNavigate={handleNavigate} />
+      </Suspense>
+    );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1F2924]">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <a href="#main-content" className="skip-link">
         Langsung ke konten utama
       </a>
@@ -236,7 +148,11 @@ function TpqApplication() {
         )}
       </main>
 
-      <PublicFooter config={siteConfig} onNavigate={handleNavigate} />
+      <PublicFooter
+        config={siteConfig}
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+      />
     </div>
   );
 }

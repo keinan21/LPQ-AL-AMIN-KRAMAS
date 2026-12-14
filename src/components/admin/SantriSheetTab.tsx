@@ -55,9 +55,9 @@ interface SantriSheetTabProps {
 }
 
 const ROLE_BADGE_STYLES: Record<string, string> = {
-  'Daftar Santri Baru': 'bg-[#F7F1E3] text-[#9A7428] border-[#C59B43]/30',
+  'Daftar Santri Baru': 'bg-gold-soft text-gold-deep border-gold/30',
   'Pendataan Santri Lama': 'bg-sky-50 text-sky-800 border-sky-200',
-  'Santri Aktif': 'bg-[#EFF4F0] text-[#14532D] border-[#14532D]/20',
+  'Santri Aktif': 'bg-subtle text-forest border-forest/20',
   'Alumni / Lulus': 'bg-stone-100 text-stone-700 border-stone-300',
   'Tidak Aktif': 'bg-red-50 text-red-700 border-red-200',
 };
@@ -617,14 +617,14 @@ export function SantriSheetTab({
       {/* Header Banner */}
       <section className="card-soft rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1.5 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9A7428]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-deep">
             <FileSpreadsheet className="w-4 h-4" />
             <span>Sinkron Dua Arah Google Form &amp; Spreadsheet</span>
           </div>
-          <h2 className="font-display text-2xl font-semibold text-[#0F3D2E]">
+          <h2 className="font-display text-2xl font-semibold text-forest-deep">
             Daftar Santri &amp; Pengaturan Role (Google Sheets)
           </h2>
-          <p className="text-xs sm:text-sm text-[#5A665E] leading-relaxed">
+          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
             Pilih unit TKQ, TPQ, atau TQA untuk melihat data langsung dari
             Spreadsheet hasil Google Form. Pengurus dapat mengubah Role santri (
             <em>
@@ -641,15 +641,15 @@ export function SantriSheetTab({
               type="button"
               disabled={connectingWorkspace}
               onClick={ensureWorkspaceToken}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#14532D] text-white text-xs font-semibold rounded-full hover:bg-[#0F3D2E] disabled:opacity-60 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-forest text-white text-xs font-semibold rounded-full hover:bg-forest-deep disabled:opacity-60 cursor-pointer shadow-xs"
             >
-              <Link2 className="w-4 h-4 text-[#E3C178]" />
+              <Link2 className="w-4 h-4 text-gold-light" />
               {connectingWorkspace
                 ? 'Menghubungkan Google...'
                 : 'Hubungkan Google Sheets'}
             </button>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#EFF4F0] text-[#14532D] text-xs font-semibold rounded-full">
+            <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-subtle text-forest text-xs font-semibold rounded-full">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Google Sheets Terhubung
             </span>
@@ -659,7 +659,7 @@ export function SantriSheetTab({
               href={activeSheetLink.spreadsheetUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white border border-[#E2DFD7] text-[#0F3D2E] text-xs font-semibold rounded-full hover:bg-[#FAF7F2]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white border border-border-hair text-forest-deep text-xs font-semibold rounded-full hover:bg-canvas"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               Buka Google Sheet
@@ -680,14 +680,14 @@ export function SantriSheetTab({
               onClick={() => setSelectedUnitId(u.id)}
               className={`rounded-3xl p-5 text-left transition-all cursor-pointer border ${
                 isSelected
-                  ? 'bg-[#0F3D2E] text-white border-[#0F3D2E] shadow-md'
-                  : 'bg-white text-[#1F2924] border-[#E2DFD7]/80 hover:border-[#14532D]/40'
+                  ? 'bg-forest-deep text-white border-forest-deep shadow-md'
+                  : 'bg-white text-ink border-border-hair/80 hover:border-forest/40'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
                   className={`text-xs font-semibold uppercase tracking-wider ${
-                    isSelected ? 'text-[#E3C178]' : 'text-[#9A7428]'
+                    isSelected ? 'text-gold-light' : 'text-gold-deep'
                   }`}
                 >
                   {u.id} · {u.rentang_usia}
@@ -696,8 +696,8 @@ export function SantriSheetTab({
                   className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                     sheetCfg?.spreadsheetId
                       ? isSelected
-                        ? 'bg-white/15 text-[#E3C178]'
-                        : 'bg-[#EFF4F0] text-[#14532D]'
+                        ? 'bg-white/15 text-gold-light'
+                        : 'bg-subtle text-forest'
                       : isSelected
                         ? 'bg-white/10 text-white/80'
                         : 'bg-stone-100 text-stone-600'
@@ -711,7 +711,7 @@ export function SantriSheetTab({
               </p>
               <p
                 className={`text-xs mt-1 truncate ${
-                  isSelected ? 'text-white/80' : 'text-[#5A665E]'
+                  isSelected ? 'text-white/80' : 'text-ink-muted'
                 }`}
               >
                 {sheetCfg?.spreadsheetTitle
@@ -729,9 +729,9 @@ export function SantriSheetTab({
         <div
           className={`p-4 rounded-2xl border text-xs sm:text-sm ${
             feedback.type === 'success'
-              ? 'bg-[#EFF4F0] border-[#14532D]/20 text-[#14532D]'
+              ? 'bg-subtle border-forest/20 text-forest'
               : feedback.type === 'info'
-                ? 'bg-[#F7F1E3] border-[#C59B43]/30 text-[#7B5B1A]'
+                ? 'bg-gold-soft border-gold/30 text-[#7B5B1A]'
                 : 'bg-red-50 border-red-200 text-red-800'
           }`}
         >
@@ -743,10 +743,10 @@ export function SantriSheetTab({
       <section className="card-soft rounded-3xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="font-display text-lg font-semibold text-[#0F3D2E]">
+            <h3 className="font-display text-lg font-semibold text-forest-deep">
               Sambungan Spreadsheet · {activeUnit?.nama}
             </h3>
-            <p className="text-xs text-[#5A665E]">
+            <p className="text-xs text-ink-muted">
               Klik <strong>Deteksi dari Google Form</strong> bila Form sudah
               ditautkan ke Sheets di tab Jawaban, atau tempel langsung URL
               Google Spreadsheet hasil Google Form.
@@ -759,9 +759,9 @@ export function SantriSheetTab({
                 type="button"
                 disabled={detectingSheet || loadingSheet}
                 onClick={handleAutoDetectFromForm}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14532D] text-white text-xs font-semibold rounded-full hover:bg-[#0F3D2E] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-forest text-white text-xs font-semibold rounded-full hover:bg-forest-deep disabled:opacity-60 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#E3C178]" />
+                <Sparkles className="w-3.5 h-3.5 text-gold-light" />
                 {detectingSheet
                   ? 'Mendeteksi...'
                   : 'Deteksi Otomatis dari Form'}
@@ -772,7 +772,7 @@ export function SantriSheetTab({
                 href={activeUnit.gform_edit_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FAF7F2] border border-[#E2DFD7] text-[#14532D] text-xs font-semibold rounded-full hover:bg-[#EFF4F0]"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-canvas border border-border-hair text-forest text-xs font-semibold rounded-full hover:bg-subtle"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 Editor Form {activeUnit.id}
@@ -782,7 +782,7 @@ export function SantriSheetTab({
               <button
                 type="button"
                 onClick={onGoToFormsSetup}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#F7F1E3] text-[#9A7428] text-xs font-semibold rounded-full hover:bg-[#efe4cc] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-gold-soft text-gold-deep text-xs font-semibold rounded-full hover:bg-[#efe4cc] cursor-pointer"
               >
                 Buat Form {activeUnit?.id} Dulu
               </button>
@@ -799,12 +799,12 @@ export function SantriSheetTab({
             value={manualSheetInput}
             onChange={(e) => setManualSheetInput(e.target.value)}
             placeholder="Tempel link Google Spreadsheet hasil Google Form (https://docs.google.com/spreadsheets/d/...)"
-            className="flex-1 px-4 py-2.5 text-xs font-mono bg-[#FAF7F2] border border-[#E2DFD7] rounded-2xl focus:outline-none focus:border-[#14532D]"
+            className="flex-1 px-4 py-2.5 text-xs font-mono bg-canvas border border-border-hair rounded-2xl focus:outline-none focus:border-forest"
           />
           <button
             type="submit"
             disabled={detectingSheet || loadingSheet}
-            className="px-5 py-2.5 bg-[#0F3D2E] text-white text-xs font-semibold rounded-2xl hover:bg-[#14532D] disabled:opacity-60 cursor-pointer whitespace-nowrap"
+            className="px-5 py-2.5 bg-forest-deep text-white text-xs font-semibold rounded-2xl hover:bg-forest disabled:opacity-60 cursor-pointer whitespace-nowrap"
           >
             Hubungkan Spreadsheet
           </button>
@@ -815,7 +815,7 @@ export function SantriSheetTab({
               onClick={() =>
                 loadSheetData(accessToken, activeSheetLink, selectedUnitId, true)
               }
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#EFF4F0] text-[#14532D] text-xs font-semibold rounded-2xl hover:bg-[#e1ece4] disabled:opacity-60 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-subtle text-forest text-xs font-semibold rounded-2xl hover:bg-[#e1ece4] disabled:opacity-60 cursor-pointer whitespace-nowrap"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${loadingSheet ? 'animate-spin' : ''}`}
@@ -826,13 +826,13 @@ export function SantriSheetTab({
         </form>
 
         {activeSheetLink?.spreadsheetId && availableTabs.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E2DFD7]/70 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border-hair/70 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[#5A665E]">Tab Sheet Aktif:</span>
+              <span className="text-ink-muted">Tab Sheet Aktif:</span>
               <select
                 value={activeSheetLink.sheetTitle}
                 onChange={(e) => handleSwitchSheetTab(e.target.value)}
-                className="px-3 py-1.5 bg-[#FAF7F2] border border-[#E2DFD7] rounded-xl font-medium text-[#1F2924]"
+                className="px-3 py-1.5 bg-canvas border border-border-hair rounded-xl font-medium text-ink"
               >
                 {availableTabs.map((tab) => (
                   <option key={tab.sheetId} value={tab.title}>
@@ -842,7 +842,7 @@ export function SantriSheetTab({
               </select>
             </div>
             {activeSheetLink.lastSyncedAt && (
-              <span className="text-[#5A665E]">
+              <span className="text-ink-muted">
                 Sinkron terakhir pukul {activeSheetLink.lastSyncedAt}
               </span>
             )}
@@ -853,12 +853,12 @@ export function SantriSheetTab({
       {/* Main Santri List & Role Manager */}
       {!accessToken ? (
         <div className="card-soft rounded-3xl p-10 text-center space-y-4">
-          <FileSpreadsheet className="w-10 h-10 text-[#14532D] mx-auto" />
+          <FileSpreadsheet className="w-10 h-10 text-forest mx-auto" />
           <div className="space-y-1.5 max-w-md mx-auto">
-            <h3 className="font-display text-xl font-semibold text-[#0F3D2E]">
+            <h3 className="font-display text-xl font-semibold text-forest-deep">
               Hubungkan Google Sheets untuk Melihat Daftar Santri
             </h3>
-            <p className="text-xs sm:text-sm text-[#5A665E] leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
               Karena data santri tersimpan langsung di Google Spreadsheet akun
               Anda, silakan klik tombol di bawah untuk memberi izin akses
               Google Sheets pada sesi ini.
@@ -868,9 +868,9 @@ export function SantriSheetTab({
             type="button"
             disabled={connectingWorkspace}
             onClick={ensureWorkspaceToken}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#14532D] text-white text-xs sm:text-sm font-semibold rounded-full hover:bg-[#0F3D2E] cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-forest text-white text-xs sm:text-sm font-semibold rounded-full hover:bg-forest-deep cursor-pointer"
           >
-            <Link2 className="w-4 h-4 text-[#E3C178]" />
+            <Link2 className="w-4 h-4 text-gold-light" />
             {connectingWorkspace
               ? 'Menghubungkan Google...'
               : 'Hubungkan Google Sheets Sekarang'}
@@ -878,11 +878,11 @@ export function SantriSheetTab({
         </div>
       ) : !activeSheetLink?.spreadsheetId ? (
         <div className="card-soft rounded-3xl p-10 text-center space-y-3">
-          <Users className="w-9 h-9 text-[#C59B43] mx-auto" />
-          <p className="font-display text-lg font-semibold text-[#0F3D2E]">
+          <Users className="w-9 h-9 text-gold mx-auto" />
+          <p className="font-display text-lg font-semibold text-forest-deep">
             Spreadsheet Unit {activeUnit?.nama} Belum Dihubungkan
           </p>
-          <p className="text-xs sm:text-sm text-[#5A665E] max-w-lg mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-ink-muted max-w-lg mx-auto leading-relaxed">
             Pastikan Anda sudah mengklik{' '}
             <strong>Jawaban → Link ke Spreadsheet</strong> di Editor Google Form{' '}
             {activeUnit?.id}, lalu klik{' '}
@@ -892,8 +892,8 @@ export function SantriSheetTab({
         </div>
       ) : loadingSheet ? (
         <div className="card-soft rounded-3xl p-12 text-center space-y-3">
-          <div className="w-8 h-8 border-2 border-[#14532D] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm text-[#5A665E]">
+          <div className="w-8 h-8 border-2 border-forest border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm text-ink-muted">
             Mengambil daftar santri dari Google Spreadsheet...
           </p>
         </div>
@@ -901,12 +901,12 @@ export function SantriSheetTab({
         <div className="space-y-4">
           {/* Missing Role Column Helper */}
           {headers.length > 0 && roleColumnIndex === -1 && (
-            <div className="p-4 sm:p-5 rounded-3xl bg-[#F7F1E3] border border-[#C59B43]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 rounded-3xl bg-gold-soft border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <p className="text-sm font-semibold text-[#0F3D2E]">
+                <p className="text-sm font-semibold text-forest-deep">
                   Kolom Role belum ditemukan di Spreadsheet ini
                 </p>
-                <p className="text-xs text-[#5A665E]">
+                <p className="text-xs text-ink-muted">
                   Klik tombol di samping untuk menambahkan kolom{' '}
                   <strong>Role / Jenis Pengisian</strong> otomatis di baris
                   pertama Google Spreadsheet agar Role santri bisa diubah dari
@@ -916,7 +916,7 @@ export function SantriSheetTab({
               <button
                 type="button"
                 onClick={() => setShowConfirmAddRoleCol(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14532D] text-white text-xs font-semibold rounded-full hover:bg-[#0F3D2E] shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-forest text-white text-xs font-semibold rounded-full hover:bg-forest-deep shrink-0 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tambahkan Kolom Role
@@ -926,9 +926,9 @@ export function SantriSheetTab({
 
           {/* Pending Role Changes Action Bar */}
           {pendingUpdatesList.length > 0 && (
-            <div className="sticky top-4 z-20 p-4 rounded-2xl bg-[#0F3D2E] text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="sticky top-4 z-20 p-4 rounded-2xl bg-forest-deep text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-xs sm:text-sm">
-                <strong className="text-[#E3C178]">
+                <strong className="text-gold-light">
                   {pendingUpdatesList.length} perubahan Role
                 </strong>{' '}
                 siap disimpan kembali ke Google Spreadsheet (
@@ -945,7 +945,7 @@ export function SantriSheetTab({
                 <button
                   type="button"
                   onClick={() => setShowConfirmSaveRoles(true)}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold bg-[#C59B43] text-[#0F3D2E] rounded-full hover:bg-[#d6ae58] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold bg-gold text-forest-deep rounded-full hover:bg-gold-hover cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   Simpan Role ke Spreadsheet
@@ -958,17 +958,17 @@ export function SantriSheetTab({
           <div className="card-soft rounded-3xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-[#5A665E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Cari nama santri, orang tua/wali, WA, atau alamat..."
-                  className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-[#FAF7F2] border border-[#E2DFD7] rounded-2xl focus:outline-none focus:border-[#14532D]"
+                  className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-canvas border border-border-hair rounded-2xl focus:outline-none focus:border-forest"
                 />
               </div>
 
-              <p className="text-xs text-[#5A665E] tabular-nums">
+              <p className="text-xs text-ink-muted tabular-nums">
                 Menampilkan <strong>{filteredRows.length}</strong> dari{' '}
                 <strong>{rows.length}</strong> baris data santri
               </p>
@@ -988,8 +988,8 @@ export function SantriSheetTab({
                     onClick={() => setRoleFilter(roleOpt)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-xl transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#14532D] text-white font-semibold'
-                        : 'bg-[#FAF7F2] text-[#5A665E] hover:bg-[#EFF4F0] hover:text-[#1F2924]'
+                        ? 'bg-forest text-white font-semibold'
+                        : 'bg-canvas text-ink-muted hover:bg-subtle hover:text-ink'
                     }`}
                   >
                     {roleOpt} ({count})
@@ -1002,13 +1002,13 @@ export function SantriSheetTab({
           {/* Santri Table List */}
           {filteredRows.length === 0 ? (
             <div className="card-soft rounded-3xl p-10 text-center space-y-2">
-              <Users className="w-8 h-8 text-[#14532D] mx-auto" />
-              <p className="text-sm font-semibold text-[#1F2924]">
+              <Users className="w-8 h-8 text-forest mx-auto" />
+              <p className="text-sm font-semibold text-ink">
                 {rows.length === 0
                   ? 'Belum ada data pengisi Google Form di tab sheet ini'
                   : 'Tidak ada data santri yang cocok dengan pencarian/filter'}
               </p>
-              <p className="text-xs text-[#5A665E]">
+              <p className="text-xs text-ink-muted">
                 {rows.length === 0
                   ? 'Data otomatis muncul di sini begitu ada wali santri yang mengisi Google Form.'
                   : 'Coba ubah filter Role atau kata kunci pencarian.'}
@@ -1019,7 +1019,7 @@ export function SantriSheetTab({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF7F2] border-b border-[#E2DFD7]/80 text-[11px] font-semibold uppercase tracking-wider text-[#5A665E]">
+                    <tr className="bg-canvas border-b border-border-hair/80 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                       <th className="py-3.5 px-4">Baris</th>
                       <th className="py-3.5 px-4">Santri / Wati</th>
                       <th className="py-3.5 px-4">Orang Tua / Wali &amp; WA</th>
@@ -1029,7 +1029,7 @@ export function SantriSheetTab({
                       <th className="py-3.5 px-4 text-right">Detail</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2DFD7]/60 text-xs sm:text-sm">
+                  <tbody className="divide-y divide-border-hair/60 text-xs sm:text-sm">
                     {filteredRows.map((row) => {
                       const stagedRole = pendingRoles[row.rowNumber];
                       const effectiveRole = stagedRole ?? row.role;
@@ -1048,39 +1048,39 @@ export function SantriSheetTab({
                           key={row.rowNumber}
                           className={
                             isEdited
-                              ? 'bg-[#F7F1E3]/65'
-                              : 'hover:bg-[#FAF7F2]/70 transition-colors'
+                              ? 'bg-gold-soft/65'
+                              : 'hover:bg-canvas/70 transition-colors'
                           }
                         >
                           <td className="py-3.5 px-4 align-top whitespace-nowrap">
-                            <p className="font-mono text-xs font-semibold text-[#0F3D2E]">
+                            <p className="font-mono text-xs font-semibold text-forest-deep">
                               #{row.rowNumber}
                             </p>
                             {row.timestamp && (
-                              <p className="text-[11px] text-[#5A665E] mt-0.5">
+                              <p className="text-[11px] text-ink-muted mt-0.5">
                                 {row.timestamp.split(' ')[0]}
                               </p>
                             )}
                           </td>
 
                           <td className="py-3.5 px-4 align-top max-w-[220px]">
-                            <p className="font-semibold text-[#1F2924]">
+                            <p className="font-semibold text-ink">
                               {row.namaSantri}
                             </p>
-                            <p className="text-xs text-[#5A665E] mt-0.5">
+                            <p className="text-xs text-ink-muted mt-0.5">
                               {[row.jenisKelamin, row.ttl]
                                 .filter(Boolean)
                                 .join(' · ') || '—'}
                             </p>
                             {row.alamat && (
-                              <p className="text-[11px] text-[#5A665E] line-clamp-1 mt-0.5">
+                              <p className="text-[11px] text-ink-muted line-clamp-1 mt-0.5">
                                 {row.alamat}
                               </p>
                             )}
                           </td>
 
                           <td className="py-3.5 px-4 align-top max-w-[210px]">
-                            <p className="text-xs font-medium text-[#1F2924] line-clamp-2">
+                            <p className="text-xs font-medium text-ink line-clamp-2">
                               {row.namaOrangTua}
                             </p>
                             {row.noWa && (
@@ -1091,7 +1091,7 @@ export function SantriSheetTab({
                                 )}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-mono text-[#14532D] hover:underline mt-1"
+                                className="inline-flex items-center gap-1 text-xs font-mono text-forest hover:underline mt-1"
                               >
                                 <MessageCircle className="w-3 h-3" />
                                 {row.noWa}
@@ -1100,11 +1100,11 @@ export function SantriSheetTab({
                           </td>
 
                           <td className="py-3.5 px-4 align-top max-w-[190px]">
-                            <p className="text-xs font-medium text-[#1F2924]">
+                            <p className="text-xs font-medium text-ink">
                               {row.program || '—'}
                             </p>
                             {row.kemampuan && (
-                              <p className="text-[11px] text-[#5A665E] mt-0.5">
+                              <p className="text-[11px] text-ink-muted mt-0.5">
                                 {row.kemampuan}
                               </p>
                             )}
@@ -1115,13 +1115,13 @@ export function SantriSheetTab({
                               <button
                                 type="button"
                                 onClick={() => setDetailRow(row)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF4F0] text-[#14532D] text-xs font-semibold hover:bg-[#14532D] hover:text-white transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-subtle text-forest text-xs font-semibold hover:bg-forest hover:text-white transition-colors cursor-pointer"
                               >
                                 <FileImage className="w-3.5 h-3.5" />
                                 {row.fotoUrls.length} Berkas
                               </button>
                             ) : (
-                              <span className="text-xs text-[#5A665E]">—</span>
+                              <span className="text-xs text-ink-muted">—</span>
                             )}
                           </td>
 
@@ -1138,26 +1138,26 @@ export function SantriSheetTab({
                                     )
                                   }
                                   aria-label={`Ubah Role untuk ${row.namaSantri}`}
-                                  className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl border focus:outline-none focus:ring-2 focus:ring-[#14532D]/30 cursor-pointer ${badgeStyle}`}
+                                  className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl border focus:outline-none focus:ring-2 focus:ring-forest/30 cursor-pointer ${badgeStyle}`}
                                 >
                                   {selectOptions.map((opt) => (
                                     <option
                                       key={opt}
                                       value={opt}
-                                      className="bg-white text-[#1F2924]"
+                                      className="bg-white text-ink"
                                     >
                                       {opt}
                                     </option>
                                   ))}
                                 </select>
                                 {isEdited && (
-                                  <p className="text-[10px] font-semibold text-[#9A7428]">
+                                  <p className="text-[10px] font-semibold text-gold-deep">
                                     Belum disimpan ke Sheets
                                   </p>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-xs text-[#5A665E]">
+                              <span className="text-xs text-ink-muted">
                                 Kolom Role belum ada
                               </span>
                             )}
@@ -1167,7 +1167,7 @@ export function SantriSheetTab({
                             <button
                               type="button"
                               onClick={() => setDetailRow(row)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#FAF7F2] border border-[#E2DFD7] text-[#0F3D2E] text-xs font-semibold rounded-full hover:bg-[#EFF4F0] cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-canvas border border-border-hair text-forest-deep text-xs font-semibold rounded-full hover:bg-subtle cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               Detail
@@ -1196,13 +1196,13 @@ export function SantriSheetTab({
             onClick={(e) => e.stopPropagation()}
             className="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 space-y-5 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E2DFD7]/70">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-border-hair/70">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7428]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">
                   Data Spreadsheet Baris #{detailRow.rowNumber} ·{' '}
                   {activeUnit?.nama}
                 </p>
-                <h3 className="font-display text-2xl font-semibold text-[#0F3D2E]">
+                <h3 className="font-display text-2xl font-semibold text-forest-deep">
                   {detailRow.namaSantri}
                 </h3>
               </div>
@@ -1210,15 +1210,15 @@ export function SantriSheetTab({
                 type="button"
                 aria-label="Tutup"
                 onClick={() => setDetailRow(null)}
-                className="p-2 rounded-2xl bg-[#FAF7F2] text-[#5A665E] cursor-pointer"
+                className="p-2 rounded-2xl bg-canvas text-ink-muted cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {detailRow.fotoUrls.length > 0 && (
-              <div className="p-4 rounded-2xl bg-[#EFF4F0]/80 border border-[#14532D]/15 space-y-2.5">
-                <p className="text-xs font-semibold text-[#14532D] flex items-center gap-1.5">
+              <div className="p-4 rounded-2xl bg-subtle/80 border border-forest/15 space-y-2.5">
+                <p className="text-xs font-semibold text-forest flex items-center gap-1.5">
                   <FileImage className="w-4 h-4" />
                   Lampiran Foto &amp; Berkas
                 </p>
@@ -1231,7 +1231,7 @@ export function SantriSheetTab({
                         href={f.value}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#14532D]/20 text-[#14532D] text-xs font-semibold rounded-full hover:bg-[#14532D] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-forest/20 text-forest text-xs font-semibold rounded-full hover:bg-forest hover:text-white transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         {f.label}
@@ -1239,7 +1239,7 @@ export function SantriSheetTab({
                     ) : (
                       <span
                         key={idx}
-                        className="px-3 py-1.5 bg-white border border-[#E2DFD7] text-xs text-[#1F2924] rounded-xl"
+                        className="px-3 py-1.5 bg-white border border-border-hair text-xs text-ink rounded-xl"
                       >
                         <strong>{f.label}:</strong> {f.value}
                       </span>
@@ -1253,12 +1253,12 @@ export function SantriSheetTab({
               {detailRow.rawCells.map((cell, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-2xl bg-[#FAF7F2] border border-[#E2DFD7]/70 space-y-0.5"
+                  className="p-3 rounded-2xl bg-canvas border border-border-hair/70 space-y-0.5"
                 >
-                  <dt className="text-[11px] font-medium text-[#5A665E]">
+                  <dt className="text-[11px] font-medium text-ink-muted">
                     {cell.header}
                   </dt>
-                  <dd className="text-xs sm:text-sm font-semibold text-[#1F2924] break-words">
+                  <dd className="text-xs sm:text-sm font-semibold text-ink break-words">
                     {cell.value || '—'}
                   </dd>
                 </div>
@@ -1277,41 +1277,41 @@ export function SantriSheetTab({
         >
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-[#EFF4F0] text-[#14532D] flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-5 h-5 text-[#9A7428]" />
+              <div className="w-11 h-11 rounded-2xl bg-subtle text-forest flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5 text-gold-deep" />
               </div>
               <div className="space-y-2 flex-1">
-                <h4 className="font-display text-lg font-semibold text-[#0F3D2E]">
+                <h4 className="font-display text-lg font-semibold text-forest-deep">
                   Simpan Perubahan Role ke Google Spreadsheet?
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5A665E] leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                   Aplikasi akan memperbarui{' '}
                   <strong>{pendingUpdatesList.length} baris</strong> pada
                   Spreadsheet{' '}
-                  <strong className="text-[#1F2924]">
+                  <strong className="text-ink">
                     {activeSheetLink?.spreadsheetTitle}
                   </strong>{' '}
                   (tab <strong>{activeSheetLink?.sheetTitle}</strong>):
                 </p>
 
-                <ul className="max-h-44 overflow-y-auto space-y-1.5 bg-[#FAF7F2] rounded-2xl p-3 border border-[#E2DFD7] text-xs">
+                <ul className="max-h-44 overflow-y-auto space-y-1.5 bg-canvas rounded-2xl p-3 border border-border-hair text-xs">
                   {pendingUpdatesList.map((u) => (
-                    <li key={u.rowNumber} className="text-[#1F2924]">
+                    <li key={u.rowNumber} className="text-ink">
                       • Baris #{u.rowNumber} <strong>{u.namaSantri}</strong>:{' '}
-                      <span className="text-[#5A665E]">{u.oldRole}</span> →{' '}
-                      <strong className="text-[#14532D]">{u.newRole}</strong>
+                      <span className="text-ink-muted">{u.oldRole}</span> →{' '}
+                      <strong className="text-forest">{u.newRole}</strong>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2DFD7]/70">
+            <div className="flex justify-end gap-2.5 pt-3 border-t border-border-hair/70">
               <button
                 type="button"
                 disabled={savingRoles}
                 onClick={() => setShowConfirmSaveRoles(false)}
-                className="px-5 py-2.5 text-xs font-medium bg-white border border-[#E2DFD7] rounded-full cursor-pointer"
+                className="px-5 py-2.5 text-xs font-medium bg-white border border-border-hair rounded-full cursor-pointer"
               >
                 Batal
               </button>
@@ -1319,7 +1319,7 @@ export function SantriSheetTab({
                 type="button"
                 disabled={savingRoles}
                 onClick={handleConfirmSaveRoles}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold bg-[#14532D] text-white rounded-full hover:bg-[#0F3D2E] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold bg-forest text-white rounded-full hover:bg-forest-deep disabled:opacity-60 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
                 {savingRoles ? 'Menyimpan...' : 'Ya, Simpan ke Spreadsheet'}
@@ -1338,14 +1338,14 @@ export function SantriSheetTab({
         >
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-[#F7F1E3] text-[#9A7428] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-gold-soft text-gold-deep flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div className="space-y-1.5">
-                <h4 className="font-display text-lg font-semibold text-[#0F3D2E]">
+                <h4 className="font-display text-lg font-semibold text-forest-deep">
                   Tambahkan Kolom Role ke Spreadsheet?
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5A665E] leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                   Aplikasi akan menambahkan header{' '}
                   <strong>&ldquo;Role / Jenis Pengisian&rdquo;</strong> pada
                   baris pertama di tab{' '}
@@ -1355,12 +1355,12 @@ export function SantriSheetTab({
               </div>
             </div>
 
-            <div className="flex justify-end gap-2.5 pt-3 border-t border-[#E2DFD7]/70">
+            <div className="flex justify-end gap-2.5 pt-3 border-t border-border-hair/70">
               <button
                 type="button"
                 disabled={savingRoles}
                 onClick={() => setShowConfirmAddRoleCol(false)}
-                className="px-5 py-2.5 text-xs font-medium bg-white border border-[#E2DFD7] rounded-full cursor-pointer"
+                className="px-5 py-2.5 text-xs font-medium bg-white border border-border-hair rounded-full cursor-pointer"
               >
                 Batal
               </button>
@@ -1368,7 +1368,7 @@ export function SantriSheetTab({
                 type="button"
                 disabled={savingRoles}
                 onClick={handleConfirmAddRoleColumn}
-                className="px-5 py-2.5 text-xs font-semibold bg-[#14532D] text-white rounded-full hover:bg-[#0F3D2E] disabled:opacity-60 cursor-pointer"
+                className="px-5 py-2.5 text-xs font-semibold bg-forest text-white rounded-full hover:bg-forest-deep disabled:opacity-60 cursor-pointer"
               >
                 {savingRoles ? 'Menambahkan...' : 'Ya, Tambahkan Kolom'}
               </button>
