@@ -180,40 +180,51 @@ export function PublicFooter({ config, currentPage, onNavigate }: PublicFooterPr
           </div>
         </div>
 
-        {/* Logo row: LPQ crest lockup + paguyuban plate (yayasan crest file not yet available) */}
+        {/* Logo row: three peer marks, all 48px — LPQ crest, paguyuban plate, yayasan crest */}
         <div className="flex flex-wrap items-center gap-x-10 gap-y-5 border-t border-white/10 pt-7">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/logo-lpq-al-amin.webp"
               alt=""
               aria-hidden="true"
-              width={56}
-              height={56}
+              width={48}
+              height={48}
               loading="lazy"
               decoding="async"
-              className="h-14 w-14 object-contain shrink-0"
+              className="h-12 w-12 object-contain shrink-0"
             />
-            <span className="flex flex-col justify-center leading-[1.15] min-w-0">
-              <span className="font-display text-lg md:text-xl font-semibold text-white">
-                {config.nama_tpq}
-              </span>
-              <span className="text-xs text-white/75 leading-[1.3]">
-                {config.nama_yayasan}
-              </span>
+            <span className="text-sm font-semibold text-white leading-snug min-w-0">
+              {config.nama_tpq}
             </span>
           </div>
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src="/logo-paguyuban.png"
-              alt="Logo Paguyuban Wali Santri"
+              src="/logo-paguyuban.webp"
+              alt=""
+              aria-hidden="true"
               width={48}
               height={48}
               loading="lazy"
               decoding="async"
               className="h-12 w-12 object-contain rounded-lg shrink-0"
             />
-            <span className="text-sm font-semibold text-white">
+            <span className="text-sm font-semibold text-white leading-snug min-w-0">
               Paguyuban Wali Santri
+            </span>
+          </div>
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/logo-yayasan.webp"
+              alt=""
+              aria-hidden="true"
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
+              className="h-12 w-12 object-contain shrink-0"
+            />
+            <span className="text-sm font-semibold text-white leading-snug min-w-0">
+              Yayasan Bustanul Ulum Al Mubarak
             </span>
           </div>
         </div>

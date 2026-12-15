@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   BookOpen,
-  Building2,
   Calendar,
   FileBadge2,
   MapPin,
@@ -65,9 +64,16 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
         {/* 1. Identity & Legalities Grid */}
         <SoftReveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="card-soft card-soft-hover rounded-3xl p-6 space-y-2.5">
-            <div className="w-11 h-11 rounded-2xl bg-subtle text-forest flex items-center justify-center">
-              <Building2 className="w-5 h-5" />
-            </div>
+            <img
+              src="/logo-yayasan.webp"
+              alt=""
+              aria-hidden="true"
+              width={64}
+              height={64}
+              loading="lazy"
+              decoding="async"
+              className="h-14 w-14 md:h-16 md:w-16 object-contain"
+            />
             <p className="text-xs text-ink-muted">Naungan Yayasan</p>
             <p className="text-sm font-semibold text-ink leading-snug">
               {config.nama_yayasan}
@@ -282,10 +288,10 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
         <section className="space-y-6">
           <div className="flex items-center gap-4">
             <img
-              src="/logo-paguyuban.png"
+              src="/logo-paguyuban.webp"
               alt="Logo Paguyuban Wali Santri"
-              width={320}
-              height={320}
+              width={128}
+              height={128}
               loading="lazy"
               decoding="async"
               className="h-14 w-14 sm:h-16 sm:w-16 object-contain rounded-lg shrink-0"
