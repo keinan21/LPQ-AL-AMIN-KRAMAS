@@ -280,14 +280,25 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
 
         {/* 4. Struktur Dewan Pengurus & Pengurus Paguyuban Wali Santri */}
         <section className="space-y-6">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gold-deep">
-              <RubElHizbEmblem className="w-3.5 h-3.5" />
-              <span>Pengurus &amp; Paguyuban Wali Santri</span>
+          <div className="flex items-center gap-4">
+            <img
+              src="/logo-paguyuban.png"
+              alt="Logo Paguyuban Wali Santri"
+              width={320}
+              height={320}
+              loading="lazy"
+              decoding="async"
+              className="h-14 w-14 sm:h-16 sm:w-16 object-contain rounded-lg shrink-0"
+            />
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gold-deep">
+                <RubElHizbEmblem className="w-3.5 h-3.5" />
+                <span>Pengurus &amp; Paguyuban Wali Santri</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-forest-deep">
+                Struktur Pengurus &amp; Asatidz
+              </h2>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-forest-deep">
-              Struktur Pengurus &amp; Asatidz
-            </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

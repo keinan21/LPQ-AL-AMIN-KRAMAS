@@ -2,11 +2,7 @@ import { Lock, MapPin, MessageCircle } from 'lucide-react';
 import type { PublicPage, SiteConfig } from '../types/tpq';
 import { formatWhatsAppUrl } from '../lib/validation';
 import { pathFor } from '../lib/routes';
-import {
-  KhatamDivider,
-  RubElHizbEmblem,
-  SoftWaveDivider,
-} from './IslamicOrnaments';
+import { KhatamDivider, SoftWaveDivider } from './IslamicOrnaments';
 
 interface PublicFooterProps {
   config: SiteConfig;
@@ -46,7 +42,16 @@ export function PublicFooter({ config, currentPage, onNavigate }: PublicFooterPr
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <RubElHizbEmblem className="w-5 h-5 text-gold-light shrink-0" />
+              <img
+                src="/logo-lpq-al-amin.webp"
+                alt=""
+                aria-hidden="true"
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+                className="h-9 w-9 object-contain shrink-0"
+              />
               <p className="font-display text-2xl font-semibold text-white">
                 {config.nama_tpq}
               </p>
@@ -67,6 +72,20 @@ export function PublicFooter({ config, currentPage, onNavigate }: PublicFooterPr
                   : ''}
               </p>
             )}
+            <div className="flex items-center gap-3 pt-1">
+              <img
+                src="/logo-paguyuban.png"
+                alt="Logo Paguyuban Wali Santri"
+                width={320}
+                height={320}
+                loading="lazy"
+                decoding="async"
+                className="h-11 w-11 object-contain rounded-lg shrink-0"
+              />
+              <p className="text-sm font-semibold text-white">
+                Paguyuban Wali Santri
+              </p>
+            </div>
             <div className="flex items-start gap-2.5 text-sm text-white/80 pt-1">
               <MapPin className="w-4 h-4 text-gold-light shrink-0 mt-0.5" />
               <span>{config.alamat}</span>

@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import type { PublicPage } from '../types/tpq';
 import { pathFor } from '../lib/routes';
-import { RubElHizbEmblem } from './IslamicOrnaments';
 
 interface PublicNavbarProps {
   currentPage: PublicPage;
@@ -81,7 +80,16 @@ export function PublicNavbar({
           aria-current={currentPage === 'beranda' ? 'page' : undefined}
           className="inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-forest-deep whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
         >
-          <RubElHizbEmblem className="w-5 h-5 text-gold shrink-0" />
+          <img
+            src="/logo-lpq-al-amin.webp"
+            alt=""
+            aria-hidden="true"
+            width={16}
+            height={16}
+            loading="eager"
+            decoding="async"
+            className="h-4 w-4 object-contain shrink-0"
+          />
           <span>{brandName}</span>
         </a>
 
