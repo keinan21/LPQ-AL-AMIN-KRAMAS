@@ -85,12 +85,12 @@ export function PublicHomePage({
                 <button
                   type="button"
                   onClick={() => go('pendaftaran')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-forest text-white text-sm font-semibold rounded-full hover:bg-forest-deep shadow-[0_10px_24px_-10px_rgba(20,83,45,0.6)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex max-w-full min-w-0 items-center gap-2 px-6 py-3.5 bg-forest text-white text-sm font-semibold rounded-full hover:bg-forest-deep shadow-[0_10px_24px_-10px_rgba(20,83,45,0.6)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 cursor-pointer"
                 >
                   {config.pendaftaran_dibuka
                     ? 'Daftar Baru / Pendataan Santri'
                     : 'Info Pendaftaran'}
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
                 <button
                   type="button"
@@ -521,12 +521,12 @@ export function PublicHomePage({
               <button
                 type="button"
                 onClick={() => go('pendaftaran')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-forest text-white text-sm font-semibold rounded-full hover:bg-forest-deep shadow-sm transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex max-w-full min-w-0 items-center gap-2 px-6 py-3.5 bg-forest text-white text-sm font-semibold rounded-full hover:bg-forest-deep shadow-sm transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
                 {config.pendaftaran_dibuka
                   ? 'Pilih Formulir Unit (TKQ/TPQ/TQA)'
                   : 'Lihat Info Pendaftaran'}
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             </div>
           </div>
